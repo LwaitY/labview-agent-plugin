@@ -20,7 +20,7 @@
 
 ## 2. 在 DSH 上安装 / 更新
 
-把整个 `dsh-plugin-labview/` 目录放到任意可读位置（本仓库里就是 `D:\labviewAI\dsh-plugin-labview`），然后：
+把整个 `dsh-plugin-labview/` 目录放到任意可读位置（本仓库里就是 `dsh-plugin-labview/`），然后：
 
 ```powershell
 # 当前机器：更新已安装的 labview 插件（profile 名默认 desktop；另一个常见值是 default）
@@ -51,7 +51,7 @@ dsh --profile desktop --dump-config | Select-String "labview"
 
 | 键 / 变量 | 默认 | 作用 |
 |---|---|---|
-| `repoRoot` / `LV_REPO_ROOT` | 空 | 仓库根（须有 `gen/scripts/vibe.py`）。查找顺序：环境变量 → 配置 → 插件目录向上 5 层 → 插件自带 `kit/` → `D:\labviewAI` |
+| `repoRoot` / `LV_REPO_ROOT` | 空 | 仓库根（须有 `gen/scripts/vibe.py`）。查找顺序：环境变量 → 配置 → 插件目录向上 5 层 → 插件自带 `kit/` |
 | `python` / `LV_PY` | `python` | 解释器；`LV_PY` 优先 |
 | `timeoutMs` | 300000 | 单次命令超时 |
 
@@ -60,9 +60,8 @@ dsh --profile desktop --dump-config | Select-String "labview"
 ## 5. 自检
 
 ```powershell
-# 离线体检（不需要 LabVIEW）
-python dsh-plugin-labview\tools\pack_plugin.py --selftest
-node dsh-plugin-labview\docs\check.mjs        # 需要 python + LabVIEW 视环境而定
+# 离线体检（不需要 LabVIEW；需要 Python 3.10+）
+node dsh-plugin-labview\docs\check.mjs
 ```
 
 ## 6. 排错

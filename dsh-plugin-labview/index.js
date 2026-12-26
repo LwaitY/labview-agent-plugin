@@ -35,7 +35,7 @@ export const name = 'labview'
 export const inject = ['tools']
 
 const DEFAULTS = {
-  repoRoot: 'D:\\labviewAI',
+  repoRoot: '',
   python: 'python',
   timeoutMs: 300000
 }
@@ -47,7 +47,7 @@ function cfgOf(config) {
   return { ...DEFAULTS, ...(config || {}) }
 }
 
-/** 仓库根：环境变量优先 → 配置 → 从插件目录往上找 gen/scripts/vibe.py → 默认值。 */
+/** 仓库根：环境变量优先 → 配置 → 从插件目录往上找 gen/scripts/vibe.py → 包内自带 kit。 */
 function repoOf(cfg) {
   if (_repoCache) return _repoCache
   const looksRight = (dir) => {
@@ -82,7 +82,7 @@ function repoOf(cfg) {
     _repoCache = kit
     return _repoCache
   }
-  _repoCache = cfg.repoRoot || DEFAULTS.repoRoot
+  _repoCache = cfg.repoRoot || kit
   return _repoCache
 }
 

@@ -1,0 +1,16 @@
+{
+  "name": "opencode-plugin-labview",
+  "version": "0.1.2",
+  "private": true,
+  "description": "OpenCode plugin for LabVIEW: registers the 11 lv_* + 7 lvc_* tools and 6 labview-* skills from the sibling dsh-plugin-labview package.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "license": "MIT"
+}

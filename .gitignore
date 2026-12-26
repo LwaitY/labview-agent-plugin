@@ -7,20 +7,17 @@ __pycache__/
 venv/
 *.egg-info/
 
-# Node / DSH local state
+# Node
 node_modules/
 .dsh/
 
-# Generated artifacts (runtime outputs, never committed)
-/gen/tmp/
-/gen/out/
-/dist/
+# Runtime outputs
+**/gen/tmp/
+**/gen/out/
+**/dist/
 *.log
-
-# Bundled kit runtime outputs (produced by docs/check.mjs etc.)
-/kit/gen/tmp/
-/kit/gen/out/
-/kit/gen/verify/vibe_*.json
+# volatile reports written by the bundled kit self-check (goldens are tracked)
+**/gen/verify/vibe_*.json
 
 # Editors / OS
 .vscode/

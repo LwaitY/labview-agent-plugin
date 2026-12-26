@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-labview",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "private": true,
   "description": "DeepSeek Harness bundle for LabVIEW: lv_* tools (status / generate / open / run / read / set / vi_flow / AIXML / plan / regression), lvc_* real-machine core tools (status / open / run / read / set / gate / dialogs), six bundled labview-* skills via the DSH skill provider, and a self-contained kit (tools, gen/scripts, lib/pylabview + vendored AIXML composer, components) so the package runs without the source repo.",
   "type": "module",
