@@ -65,6 +65,9 @@ dsh plugin --profile desktop add "<本目录绝对路径>"
 ```powershell
 # 不经过宿主，直接调工具定义（doctor / generate / flow / aixml selftest）
 node docs\check.mjs
+
+# 只用包内 kit（不依赖外部仓库）：仓库解析落到包内 kit/
+$env:LV_REPO_ROOT = "$PWD\kit"; node docs\check.mjs; Remove-Item Env:\LV_REPO_ROOT
 ```
 
 ## 卸载

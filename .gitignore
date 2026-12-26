@@ -17,6 +17,11 @@ node_modules/
 /dist/
 *.log
 
+# Bundled kit runtime outputs (produced by docs/check.mjs etc.)
+/kit/gen/tmp/
+/kit/gen/out/
+/kit/gen/verify/vibe_*.json
+
 # Editors / OS
 .vscode/
 .idea/

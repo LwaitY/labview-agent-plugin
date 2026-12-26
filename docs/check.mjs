@@ -15,7 +15,8 @@ const gen = await tools.lv_generate.execute({ req: '算一下 (7+3)*(7-3)', offl
 console.log('GENERATE_OK=' + gen.ok + ' verdict=' + gen.verdict + ' route=' + gen.route)
 console.log('  vi=' + gen.vi)
 
-const flow = await tools.lv_flow.execute({ action: 'read', vi: 'gen/out/batch_flow_const.vi' }, {})
+const flowVi = gen.vi && gen.vi !== 'None' ? gen.vi : 'gen/out/batch_flow_const.vi'
+const flow = await tools.lv_flow.execute({ action: 'read', vi: flowVi }, {})
 console.log('FLOW_READ_OK=' + flow.ok + ' controls=' + (flow.controls?.length ?? 0) + ' constants=' + (flow.constants?.length ?? 0))
 
 const aix = await tools.lv_aixml.execute({ action: 'selftest' }, {})
