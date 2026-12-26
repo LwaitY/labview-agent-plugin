@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VI _name="visa_open_bench.vi" description="L3 bench for visa.open: success path with sim socket, failure path with bad resource.">
+  <Constant _name="resource ok" type="ref{Visa.Instr}" value="TCPIP0::127.0.0.1::5099::SOCKET" uid="4200" outputs="value:4200.value"/>
+  <Call target="visa_open.vi" uid="4210" inputs="resource name:4200.value" outputs="error out:4210.error out"/>
+  <Indicator _name="open error" type="cluster{bool.status,int32.code,string.source}" uid="4220" value="[false,0,]" inputs="value:4210.error out"/>
+  <Constant _name="resource bad" type="ref{Visa.Instr}" value="ASRL99::INSTR" uid="4230" outputs="value:4230.value"/>
+  <Call target="visa_open.vi" uid="4240" inputs="resource name:4230.value" outputs="error out:4240.error out"/>
+  <Indicator _name="open error fail" type="cluster{bool.status,int32.code,string.source}" uid="4250" value="[false,0,]" inputs="value:4240.error out"/>
+</VI>

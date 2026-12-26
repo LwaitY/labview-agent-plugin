@@ -1,0 +1,80 @@
+# LABVIEWAI 工程配置（M2 工程地基）
+#
+# 本仓库【不打包、不安装】：pylabview 以 lib/pylabview 目录内嵌使用，
+# 不要执行 `pip install -e .`（M2 明确不引入 packaging 安装）。
+# 运行时依赖见 requirements.txt；开发/CI 依赖见 requirements-dev.txt。
+
+[project]
+name = "labviewai"
+version = "0.2.0"
+description = "LabVIEW vibe-coding：pylabview 文件级生成 VI + LabVIEW 2025 32 位 COM 验证"
+readme = "README_zh.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pywin32>=306; sys_platform == 'win32'",
+    "Pillow>=12.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0,<10",
+    "ruff>=0.17",
+    "jsonschema>=4.23",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# lib/pylabview 是上游第三方代码（MIT），不 lint；
+# gen/ 下的 extract|scan|out|tmp|verify 是派生物/运行产物（部分进库仅作回归资产），也不 lint。
+# 只对 tests、tools、gen/scripts 等自研源码生效（见 CI 命令 `ruff check tests tools`）。
+exclude = [
+    "lib/pylabview",
+    # lib/labview-mcp 是上游 Zuehlke/labview-mcp 的 vendored 资产（MIT），不做本地 lint 门槛
+    "lib/labview-mcp",
+    "gen/extract",
+    "gen/scan",
+    "gen/out",
+    "gen/tmp",
+    "gen/verify",
+    ".venv",
+    # 以下不是本仓库源码：dist 是打包产物，新/ 是用户解压的便携副本（各自带自己的 tests）
+    "dist",
+    "新",
+    "build",
+]
+
+[tool.ruff.lint]
+# M2 只做“明显错误 + 导入顺序 + 现代语法”，不做风格格式化（format 另行讨论，避免与并行改动冲突）。
+select = ["E4", "E7", "E9", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# tools/ 是 M0 任务并行产出的运维脚本，沿用 % 格式化与原文件头风格；M3 统一风格时再收紧。
+"tools/*.py" = ["UP031", "UP009"]
+# 核心插件的驱动是从 tools/ 原样搬进去的（要能单独发出去），沿用同样的 % 格式化风格。
+"dsh-plugin-labview-core/lib/*.py" = ["UP031", "UP009"]
+# gen/scripts 是 T1~T26 期间 1 万行存量生成器（历史代码，UP031 printf 风格 937 处）。
+# 2026-10-22 起把 `ruff check .` 作为统一门禁，先整体 grandfather 这些"风格类"规则，
+# 但保留 F（未定义/未使用）、E9（语法级）、B（疑似 bug）等真错误继续拦；
+# 逐文件收紧计划见 docs\BASELINES.md 的 "M4-c 存量生成器 lint 清理"。
+"gen/scripts/*.py" = [
+    "UP031", "UP009", "UP032", "UP015",
+    "E741", "E702", "E731", "W292",
+    "I001", "F401", "F841", "B905", "B023", "B007", "B904",
+]
+
+# 纯离线用例需要先把 tools/ 塞进 sys.path 再 import vi_ir（E402 已逐个 noqa），isort 会把这段判成乱序。
+"tests/L0/test_vi_ir_diagram.py" = ["I001"]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# -p no:cacheprovider：本机 DSH 沙箱下 .pytest_cache 的原子写会 WinError 5 并在仓库根
+# 留下不可删的 pytest-cache-files-* 目录（实测 2026-10-22），因此 M2 关闭缓存插件；
+# 普通机器/CI 上如需 --lf 缓存，可临时 `python -m pytest -q -p cacheprovider` 或不带该参数。
+addopts = ["-ra", "--strict-markers", "-p", "no:cacheprovider", "--basetemp=gen/tmp/pytest"]
+markers = [
+    "l0: 离线资产/契约/编解码测试（无 LabVIEW、无 COM、无 cscript）",
+    "l1: 离线回提取测试（pylabview 重抽取 + UID 图断言，无 LabVIEW）",
+    "l2: 需要 LabVIEW/COM 的运行测试（仅 LV_AVAILABLE=1 时执行；CI 永不跑 L2/L3）",
+]

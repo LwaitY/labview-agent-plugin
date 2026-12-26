@@ -1,0 +1,55 @@
+{
+  "schema": "component-golden/1",
+  "component": "file.write_text",
+  "vi": "D:/labviewAI/components/vi/file/file_write_text.vi",
+  "fingerprint": {
+    "connector": {
+      "pattern": "0x50",
+      "con_id": 4810,
+      "terminal_count": 5,
+      "slot_count": 6
+    },
+    "terminals": [
+      {
+        "name": "convert eol? (no:F)",
+        "dir": "input",
+        "kind": "Boolean",
+        "conNum": 0
+      },
+      {
+        "name": "new file path (Not A Path if cancelled)",
+        "dir": "output",
+        "kind": "Path",
+        "conNum": 2
+      },
+      {
+        "name": "append to file? (new file:F)",
+        "dir": "input",
+        "kind": "Boolean",
+        "conNum": 3
+      },
+      {
+        "name": "character string",
+        "dir": "input",
+        "kind": "String",
+        "conNum": 4
+      },
+      {
+        "name": "file path (dialog if empty)",
+        "dir": "input",
+        "kind": "Path",
+        "conNum": 5
+      }
+    ],
+    "controls": [
+      "append to file? (new file:F)",
+      "character string",
+      "convert eol? (no:F)",
+      "file path (dialog if empty)",
+      "prompt"
+    ],
+    "call_sites": [],
+    "sha256": "5b86a017c4de3657531c2fc9d65ef253d7c1c76cfdf2cd71d67b11b6bedb6ddd"
+  },
+  "note": "L1 语义指纹（连接器+端子表+控件名+子VI调用名）；由 tools/component_intake.py --apply 生成"
+}

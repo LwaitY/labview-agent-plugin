@@ -1,0 +1,66 @@
+{
+  "schema": "component-golden/1",
+  "component": "visa.read",
+  "vi": "D:/labviewAI/components/vi/visa/visa_read.vi",
+  "fingerprint": {
+    "connector": {
+      "pattern": "0x60",
+      "con_id": 4812,
+      "terminal_count": 7,
+      "slot_count": 8
+    },
+    "terminals": [
+      {
+        "name": "error out",
+        "dir": "output",
+        "kind": "ErrorCluster",
+        "conNum": 0
+      },
+      {
+        "name": "return count",
+        "dir": "output",
+        "kind": "NumUInt32",
+        "conNum": 1
+      },
+      {
+        "name": "read buffer",
+        "dir": "output",
+        "kind": "String",
+        "conNum": 2
+      },
+      {
+        "name": "error in (no error)",
+        "dir": "input",
+        "kind": "ErrorCluster",
+        "conNum": 4
+      },
+      {
+        "name": "timeout (10sec)",
+        "dir": "input",
+        "kind": "NumUInt32",
+        "conNum": 5
+      },
+      {
+        "name": "bytes to read (1024)",
+        "dir": "input",
+        "kind": "NumUInt32",
+        "conNum": 6
+      },
+      {
+        "name": "resource name",
+        "dir": "input",
+        "kind": "Refnum",
+        "conNum": 7
+      }
+    ],
+    "controls": [
+      "bytes to read (1024)",
+      "error in (no error)",
+      "resource name",
+      "timeout (10sec)"
+    ],
+    "call_sites": [],
+    "sha256": "79fd5d1e329cb781482a568ac2399c335315b3a18bd437277958f9fa7718bdc4"
+  },
+  "note": "L1 语义指纹（连接器+端子表+控件名+子VI调用名）；由 tools/component_intake.py --apply 生成"
+}

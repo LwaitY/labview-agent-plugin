@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "LabVIEW machine core",
+    "description": "A portable LabVIEW driver: status, open, run, read/write the front panel, load gate, dialog list. The driver (32-bit cscript bridge) ships inside the plugin, so no external repository is needed. It only attaches to a LabVIEW that is already running - it never launches one or closes your VIs.",
+    "detail": "docs/DETAIL.md"
+  }
+}

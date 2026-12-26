@@ -1,0 +1,79 @@
+{
+  "schema": "component-golden/1",
+  "component": "visa.query",
+  "vi": "D:/labviewAI/components/vi/visa/visa_query.vi",
+  "fingerprint": {
+    "connector": {
+      "pattern": "0xD0",
+      "con_id": 4826,
+      "terminal_count": 9,
+      "slot_count": 10
+    },
+    "terminals": [
+      {
+        "name": "error out",
+        "dir": "output",
+        "kind": "ErrorCluster",
+        "conNum": 0
+      },
+      {
+        "name": "read return count",
+        "dir": "output",
+        "kind": "NumUInt32",
+        "conNum": 1
+      },
+      {
+        "name": "write return count",
+        "dir": "output",
+        "kind": "NumUInt32",
+        "conNum": 2
+      },
+      {
+        "name": "read buffer",
+        "dir": "output",
+        "kind": "String",
+        "conNum": 3
+      },
+      {
+        "name": "bytes to read (1024)",
+        "dir": "input",
+        "kind": "NumUInt32",
+        "conNum": 5
+      },
+      {
+        "name": "error in (no error)",
+        "dir": "input",
+        "kind": "ErrorCluster",
+        "conNum": 6
+      },
+      {
+        "name": "timeout (10sec)",
+        "dir": "input",
+        "kind": "NumUInt32",
+        "conNum": 7
+      },
+      {
+        "name": "write buffer (\"*IDN?\")",
+        "dir": "input",
+        "kind": "String",
+        "conNum": 8
+      },
+      {
+        "name": "resource name",
+        "dir": "input",
+        "kind": "Refnum",
+        "conNum": 9
+      }
+    ],
+    "controls": [
+      "bytes to read (1024)",
+      "error in (no error)",
+      "resource name",
+      "timeout (10sec)",
+      "write buffer (\"*IDN?\")"
+    ],
+    "call_sites": [],
+    "sha256": "56ebf3f74ca20a9cc883362086930399b91e1018368dcefa54ae61640d0a69f8"
+  },
+  "note": "L1 语义指纹（连接器+端子表+控件名+子VI调用名）；由 tools/component_intake.py --apply 生成"
+}

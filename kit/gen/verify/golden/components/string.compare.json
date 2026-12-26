@@ -1,0 +1,60 @@
+{
+  "schema": "component-golden/1",
+  "component": "string.compare",
+  "vi": "D:/labviewAI/components/vi/util/string_compare.vi",
+  "fingerprint": {
+    "connector": {
+      "pattern": "0x78",
+      "con_id": 4815,
+      "terminal_count": 6,
+      "slot_count": 12
+    },
+    "terminals": [
+      {
+        "name": "error out",
+        "dir": "output",
+        "kind": "ErrorCluster",
+        "conNum": 0
+      },
+      {
+        "name": "equal",
+        "dir": "output",
+        "kind": "Boolean",
+        "conNum": 3
+      },
+      {
+        "name": "error in",
+        "dir": "input",
+        "kind": "ErrorCluster",
+        "conNum": 8
+      },
+      {
+        "name": "case_sensitive",
+        "dir": "input",
+        "kind": "Boolean",
+        "conNum": 9
+      },
+      {
+        "name": "expected",
+        "dir": "input",
+        "kind": "String",
+        "conNum": 10
+      },
+      {
+        "name": "text",
+        "dir": "input",
+        "kind": "String",
+        "conNum": 11
+      }
+    ],
+    "controls": [
+      "case_sensitive",
+      "error in",
+      "expected",
+      "text"
+    ],
+    "call_sites": [],
+    "sha256": "cea0dba6e4487aef26b45c1817cb1ae02f7155c75ec74e53f475dff48a33fb5e"
+  },
+  "note": "L1 语义指纹（连接器+端子表+控件名+子VI调用名）；由 tools/component_intake.py --apply 生成"
+}

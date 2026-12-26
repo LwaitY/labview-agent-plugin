@@ -1,0 +1,446 @@
+{
+  "version": 1,
+  "date": "2026-10-10",
+  "description": "T1 已验证原语库：在 prim_gen.py 克隆框架 + skeleton_io（输入A/输入B/结果，DBL）上行为实测；2026-10-07 扩展三角函数/指数族 13 个（1200~1213 段）；2026-12-25: 原 9 条 unverified_catalog 全部由 AIXML 测试 VI 真机（LabVIEW 25.1f0）实测转 verified（脚本 gen/tmp/lvmcp_probe/prim_verify/）",
+  "conventions": {
+    "wiring": "端点名 in1/in2/... 按 parmIndex 升序；out1/out2 按 termList 顺序",
+    "operand_order": "LabVIEW 二元原语的首操作数（图标左侧）位于 parmIndex=2（即 in2），第二操作数在 in1；Add/Mul 可交换不受影响",
+    "type_override": "克隆时数值端子统一映射为 NumFloat64（FlatTypeID 3），Boolean 端子映射 Boolean（新增 FlatTypeID 6）；已验证可用",
+    "branch_wiretable": "2 端点信号可用占位 0208；3+ 端点（分支）必须用黄金路径值 07000800000500032B363D468640（0208 会导致框图 broken）"
+  },
+  "prims": {
+    "1050_103": {
+      "name": "Add",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "in1 + in2",
+      "verified": true,
+      "evidence": "p_add/q: (6,4)->10, (-2,4)->2"
+    },
+    "1051_104": {
+      "name": "Subtract",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "in2 - in1",
+      "verified": true,
+      "evidence": "q_sub_nat: (6,4)->2, (7,3)->4；默认接线实测为 in1-in2"
+    },
+    "1052_105": {
+      "name": "Multiply",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "in1 * in2",
+      "verified": true,
+      "evidence": "p_mul: (6,4)->24, (-2,4)->-8"
+    },
+    "1053_106": {
+      "name": "Divide",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "in2 / in1",
+      "verified": true,
+      "evidence": "q_div_nat: (6,4)->1.5, (7,3)->2.333"
+    },
+    "1054_37": {
+      "name": "Absolute Value",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "|in1|",
+      "verified": true,
+      "evidence": "q_un: (-3)->3"
+    },
+    "1056_108": {
+      "name": "Quotient & Remainder",
+      "nIn": 2,
+      "nOut": 2,
+      "syntax": "out1=floor(in2/in1), out2=in2 mod in1",
+      "verified": true,
+      "evidence": "q_qr_nat: (7,3)->q2,r1；(10,4)->q2,r2"
+    },
+    "1059_38": {
+      "name": "Reciprocal",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "1/in1",
+      "verified": true,
+      "evidence": "q_un: (2)->0.5, (4)->0.25"
+    },
+    "1060_40": {
+      "name": "Square Root",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "sqrt(in1)；负数->NaN",
+      "verified": true,
+      "evidence": "q_un: (4)->2, (9)->3, (-3)->NaN"
+    },
+    "1061_94": {
+      "name": "AND (与)",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "bool in1 AND in2",
+      "verified": true,
+      "evidence": "q_logic truth [0,1,0] 与构造 (F,F)->F,(T,T)->T,(F,T)->F 完全一致；中文标签确证"
+    },
+    "1062_96": {
+      "name": "OR (或)",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "bool in1 OR in2",
+      "verified": true,
+      "evidence": "q_logic truth [0,1,1]"
+    },
+    "1063_98": {
+      "name": "XOR (异或)",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "bool in1 XOR in2",
+      "verified": true,
+      "evidence": "q_logic truth [0,0,1]"
+    },
+    "1064_29": {
+      "name": "NOT (非)",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "NOT bool in1",
+      "verified": true,
+      "evidence": "q_not: NOT(A<B) 真值 [1,0]"
+    },
+    "1069_39": {
+      "name": "Negate",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "-in1",
+      "verified": true,
+      "evidence": "q_un: (2)->-2, (-3)->3"
+    },
+    "1070_135": {
+      "name": "Random Number (0-1)",
+      "nIn": 0,
+      "nOut": 1,
+      "syntax": "值域 [0,1)",
+      "verified": true,
+      "evidence": "p_rnd: 三次 0.0449/0.1231/0.7722"
+    },
+    "1075_36": {
+      "name": "Floor",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "floor(in1)",
+      "verified": true,
+      "evidence": "q_un: (0.5)->0, (-3)->-3"
+    },
+    "1102_109": {
+      "name": "Equal?",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "in1 == in2",
+      "verified": true,
+      "evidence": "q_cmp truth [0,0,1]"
+    },
+    "1103_110": {
+      "name": "Greater Or Equal?",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "in2 >= in1",
+      "verified": true,
+      "evidence": "q_cmp truth [0,1,1]"
+    },
+    "1104_111": {
+      "name": "Less Or Equal?",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "in2 <= in1",
+      "verified": true,
+      "evidence": "q_cmp truth [1,0,1]"
+    },
+    "1105_112": {
+      "name": "Not Equal?",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "in1 != in2",
+      "verified": true,
+      "evidence": "q_cmp truth [1,1,0]"
+    },
+    "1108_117": {
+      "name": "Max & Min",
+      "nIn": 2,
+      "nOut": 2,
+      "syntax": "out1=min(in1,in2), out2=max(in1,in2)",
+      "verified": true,
+      "evidence": "p_mm: (6,4)->out1=4,out2=6"
+    },
+    "1110_113": {
+      "name": "Greater?",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "in2 > in1",
+      "verified": true,
+      "evidence": "q_cmp truth [0,1,0]"
+    },
+    "1111_114": {
+      "name": "Less?",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "in2 < in1",
+      "verified": true,
+      "evidence": "q_cmp truth [1,0,0]"
+    },
+    "1167_69": {
+      "name": "Boolean To (0,1)",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "in1(Boolean) -> 0/1",
+      "verified": true,
+      "evidence": "B2I(Equal): (5,3)->0,(5,5)->1；本批验证的关键工具"
+    },
+    "1209_47": {
+      "name": "Natural Logarithm",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "ln(in1)；<=0->NaN",
+      "verified": true,
+      "evidence": "q_un: (2)->0.693, (0.5)->-0.693"
+    },
+    "1223_52": {
+      "name": "Exp2 (2^x)",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "2^in1",
+      "verified": true,
+      "evidence": "q_un: (2)->4, (9)->512, (-3)->0.125"
+    },
+    "1516_136": {
+      "name": "Select",
+      "nIn": 3,
+      "nOut": 1,
+      "syntax": "s=in2(Boolean), t=in3, f=in1; out = s ? in3 : in1",
+      "verified": true,
+      "evidence": "q_select: EQ(A,B) 为真时输出 in3(A-B)，为假输出 in1(A+B)"
+    },
+    "1113_none": {
+      "name": "Equal To 0?",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "in1 == 0",
+      "verified": true,
+      "evidence": "q_ub truth [1,0,0] at (0,5,-3)"
+    },
+    "1114_1": {
+      "name": "Greater Or Equal To 0?",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "in1 >= 0",
+      "verified": true,
+      "evidence": "q_ub truth [1,1,0]"
+    },
+    "1116_3": {
+      "name": "Not Equal To 0?",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "in1 != 0",
+      "verified": true,
+      "evidence": "q_ub truth [0,1,1]"
+    },
+    "1117_4": {
+      "name": "Greater Than 0?",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "in1 > 0",
+      "verified": true,
+      "evidence": "q_ub truth [0,1,0]"
+    },
+    "1118_5": {
+      "name": "Less Than 0?",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "in1 < 0",
+      "verified": true,
+      "evidence": "q_ub truth [0,0,1]"
+    },
+    "1200_72": {
+      "name": "Sine",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "sin(in1)",
+      "verified": true,
+      "evidence": "probe_sin: sin(0)=0, sin(pi/2)=1, sin(pi)=0, sin(3pi/2)=-1 (2026-10-07)"
+    },
+    "1201_73": {
+      "name": "Cosine",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "cos(in1)",
+      "verified": true,
+      "evidence": "probe_1201: cos(0)=1, cos(pi/2)=0, cos(pi)=-1"
+    },
+    "1202_74": {
+      "name": "Tangent",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "tan(in1)",
+      "verified": true,
+      "evidence": "probe_1202_74: tan(0)=0, tan(1)=1.5574, tan(2)=-2.185"
+    },
+    "1203_76": {
+      "name": "Secant",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "sec(in1)",
+      "verified": true,
+      "evidence": "probe_1203_76: sec(0)=1, sec(1)=1.8508, sec(2)=-2.403"
+    },
+    "1204_75": {
+      "name": "Cosecant",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "csc(in1)",
+      "verified": true,
+      "evidence": "probe_1204_75: csc(0)=inf, csc(1)=1.1884, csc(2)=1.0997"
+    },
+    "1205_77": {
+      "name": "Cotangent",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "cot(in1)",
+      "verified": true,
+      "evidence": "probe_1205_77: cot(1)=0.6421, cot(2)=-0.4577"
+    },
+    "1206_78": {
+      "name": "Inverse Sine",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "asin(in1)",
+      "verified": true,
+      "evidence": "probe_1206_78: asin(0)=0, asin(1)=pi/2, asin(2)=NaN"
+    },
+    "1207_79": {
+      "name": "Inverse Cosine",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "acos(in1)",
+      "verified": true,
+      "evidence": "probe_1207_79: acos(0)=pi/2, acos(1)=0, acos(2)=NaN"
+    },
+    "1208_80": {
+      "name": "Inverse Tangent",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "atan(in1)",
+      "verified": true,
+      "evidence": "probe_1208_80: atan(0)=0, atan(1)=pi/4, atan(2)=1.1071"
+    },
+    "1210_51": {
+      "name": "Log10",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "log10(in1)",
+      "verified": true,
+      "evidence": "probe_1210: log10(1)=0, log10(2)=0.30103"
+    },
+    "1211_46": {
+      "name": "Exponential (e^x)",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "e^in1",
+      "verified": true,
+      "evidence": "probe_exp: exp(0)=1, exp(1)=2.71828, exp(2)=7.38906"
+    },
+    "1212_50": {
+      "name": "10^x",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "10^in1",
+      "verified": true,
+      "evidence": "probe_1212: 10^0=1, 10^1=10, 10^2=100"
+    },
+    "1213_89": {
+      "name": "Power (x^y)",
+      "nIn": 2,
+      "nOut": 1,
+      "syntax": "in1 ^ in2",
+      "verified": true,
+      "evidence": "probe_1213: (2,3)->8, (3,2)->9 (in1=base, in2=exponent)"
+    },
+    "1903_210": {
+      "name": "Add Array Elements",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "SUM(array)",
+      "verified": true,
+      "evidence": "array_sum_template: SUM([1,2,3])=6, SUM([-1.5,2.5,4])=5, SUM([])=0, SUM([10])=10"
+    },
+    "1300_131": {
+      "name": "Tick Count (ms)",
+      "nIn": 0,
+      "nOut": 1,
+      "syntax": "tick count(ms) 运行毫秒计数 (U32)",
+      "verified": true,
+      "evidence": "p_tick_ms: 两次 Run 间隔约 550ms，522107324→522107910 (delta 586ms)"
+    },
+    "1302_165": {
+      "name": "Wait (ms)",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "等待 in1 毫秒；out1=等待结束时 tick ms (U32)",
+      "verified": true,
+      "evidence": "p_wait_ms: ms=400 → timer=522117665, delta=414ms, wall=0.469s（Loop While 轮询 timer 非零）"
+    },
+    "1083_380": {
+      "name": "First Call?",
+      "nIn": 0,
+      "nOut": 1,
+      "syntax": "本 VI 本轮执行首次调用为 True，其后 False（每次 vi.Run 重新计，实测）",
+      "verified": true,
+      "evidence": "p_first_call: 两次独立 vi.Run 都 True；p_first_call_loop(2 次 For 循环→Boolean Array To Number)=1 即 bits [True, False]"
+    },
+    "1127_118": {
+      "name": "In Range and Coerce",
+      "nIn": 3,
+      "nOut": 2,
+      "syntax": "coerce x 到 [lower, upper]（includeLow/High=true）；out1=coerced(x), out2=In Range?",
+      "verified": true,
+      "evidence": "p_in_range (x,lower,upper): (5,0,10)->(5,T); (0,0,10)->(0,T); (10,0,10)->(10,T); (-5,0,10)->(0,F); (15,0,10)->(10,F)"
+    },
+    "1142_56": {
+      "name": "To Long Integer",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "round(DBL) → I32",
+      "verified": true,
+      "evidence": "p_to_long: 3.7->4, 3.2->3, -3.7->-4"
+    },
+    "1145_60": {
+      "name": "To Unsigned Long Integer",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "round(DBL) → U32",
+      "verified": true,
+      "evidence": "p_to_ulong: 3.7->4, 12345.6->12346"
+    },
+    "1147_63": {
+      "name": "To Double Precision Float",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "in1 (int32) → DBL",
+      "verified": true,
+      "evidence": "p_to_dbl: 7->7.0, -3->-3.0"
+    },
+    "1189_25": {
+      "name": "To Lower Case",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "in1 字符串转小写（A-Z）",
+      "verified": true,
+      "evidence": "p_to_lower: 'HeLLo ABC 123'->'hello abc 123', ''->'', 'MiXeD'->'mixed'"
+    },
+    "1502_26": {
+      "name": "String Length",
+      "nIn": 1,
+      "nOut": 1,
+      "syntax": "in1 字符串长度",
+      "verified": true,
+      "evidence": "p_str_len: 'hello'->5, 'a b c'->5, ''->0"
+    }
+  },
+  "unverified_catalog": {}
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "component-golden/1",
+  "component": "net.tcp_send_recv",
+  "vi": "D:/labviewAI/components/vi/net/net_tcp_send_recv.vi",
+  "fingerprint": {
+    "connector": {
+      "pattern": "0x78",
+      "con_id": 4815,
+      "terminal_count": 6,
+      "slot_count": 12
+    },
+    "terminals": [
+      {
+        "name": "error out",
+        "dir": "output",
+        "kind": "ErrorCluster",
+        "conNum": 0
+      },
+      {
+        "name": "response",
+        "dir": "output",
+        "kind": "String",
+        "conNum": 3
+      },
+      {
+        "name": "error in",
+        "dir": "input",
+        "kind": "ErrorCluster",
+        "conNum": 8
+      },
+      {
+        "name": "payload",
+        "dir": "input",
+        "kind": "String",
+        "conNum": 9
+      },
+      {
+        "name": "port",
+        "dir": "input",
+        "kind": "NumUInt16",
+        "conNum": 10
+      },
+      {
+        "name": "host",
+        "dir": "input",
+        "kind": "String",
+        "conNum": 11
+      }
+    ],
+    "controls": [
+      "error in",
+      "host",
+      "payload",
+      "port"
+    ],
+    "call_sites": [],
+    "sha256": "7b377d89966b13d406bf43b7883ca8d1555647b1e59dcb0fc0f65a8a39c7d12b"
+  },
+  "note": "L1 语义指纹（连接器+端子表+控件名+子VI调用名）；由 tools/component_intake.py --apply 生成"
+}

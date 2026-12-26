@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Node / DSH local state
+node_modules/
+.dsh/
+
+# Generated artifacts (runtime outputs, never committed)
+/gen/tmp/
+/gen/out/
+/dist/
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

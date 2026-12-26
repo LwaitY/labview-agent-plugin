@@ -1,0 +1,113 @@
+{
+  "schema": "component-golden/1",
+  "component": "file.read_csv",
+  "vi": "D:/labviewAI/components/vi/file/file_read_csv.vi",
+  "fingerprint": {
+    "connector": {
+      "pattern": "0x108",
+      "con_id": 4833,
+      "terminal_count": 14,
+      "slot_count": 16
+    },
+    "terminals": [
+      {
+        "name": "file path (dialog if empty)",
+        "dir": "input",
+        "kind": "Path",
+        "conNum": 0
+      },
+      {
+        "name": "format (%.3f)",
+        "dir": "input",
+        "kind": "String",
+        "conNum": 1
+      },
+      {
+        "name": "new file path (Not A Path if cancelled)",
+        "dir": "output",
+        "kind": "Path",
+        "conNum": 4
+      },
+      {
+        "name": "number of rows (all:-1)",
+        "dir": "input",
+        "kind": "NumInt32",
+        "conNum": 5
+      },
+      {
+        "name": "all rows",
+        "dir": "output",
+        "kind": "Array<NumFloat64>",
+        "conNum": 6
+      },
+      {
+        "name": "start of read offset (chars.:0)",
+        "dir": "input",
+        "kind": "NumInt32",
+        "conNum": 7
+      },
+      {
+        "name": "first row",
+        "dir": "output",
+        "kind": "Array<NumFloat64>",
+        "conNum": 8
+      },
+      {
+        "name": "max characters/row (no limit:0)",
+        "dir": "input",
+        "kind": "NumInt32",
+        "conNum": 9
+      },
+      {
+        "name": "mark after read (chars.)",
+        "dir": "output",
+        "kind": "NumInt32",
+        "conNum": 10
+      },
+      {
+        "name": "error in (no error)",
+        "dir": "input",
+        "kind": "ErrorCluster",
+        "conNum": 11
+      },
+      {
+        "name": "transpose? (F)",
+        "dir": "input",
+        "kind": "Boolean",
+        "conNum": 12
+      },
+      {
+        "name": "delimiter (\\t)",
+        "dir": "input",
+        "kind": "String",
+        "conNum": 13
+      },
+      {
+        "name": "EOF?",
+        "dir": "output",
+        "kind": "Boolean",
+        "conNum": 14
+      },
+      {
+        "name": "error out",
+        "dir": "output",
+        "kind": "ErrorCluster",
+        "conNum": 15
+      }
+    ],
+    "controls": [
+      "delimiter (\\t)",
+      "error in (no error)",
+      "file path (dialog if empty)",
+      "format (%.3f)",
+      "max characters/row  (no limit:0)",
+      "number of rows (all:-1)",
+      "start of read offset (chars.:0)",
+      "transpose? (F)",
+      "type (empty)"
+    ],
+    "call_sites": [],
+    "sha256": "3a0b7845d8792666366f5067affb4eb01ff0131fd703d3de16c7f7767ea56a15"
+  },
+  "note": "L1 语义指纹（连接器+端子表+控件名+子VI调用名）；由 tools/component_intake.py --apply 生成"
+}

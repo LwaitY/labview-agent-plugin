@@ -1,0 +1,46 @@
+{
+  "schema": "component-golden/1",
+  "component": "stats.mean",
+  "vi": "D:/labviewAI/components/vi/util/stats_mean.vi",
+  "fingerprint": {
+    "connector": {
+      "pattern": "0x78",
+      "con_id": 4815,
+      "terminal_count": 4,
+      "slot_count": 12
+    },
+    "terminals": [
+      {
+        "name": "error out",
+        "dir": "output",
+        "kind": "ErrorCluster",
+        "conNum": 0
+      },
+      {
+        "name": "mean",
+        "dir": "output",
+        "kind": "NumFloat64",
+        "conNum": 3
+      },
+      {
+        "name": "error in",
+        "dir": "input",
+        "kind": "ErrorCluster",
+        "conNum": 8
+      },
+      {
+        "name": "values",
+        "dir": "input",
+        "kind": "Array<NumFloat64>",
+        "conNum": 11
+      }
+    ],
+    "controls": [
+      "error in",
+      "values"
+    ],
+    "call_sites": [],
+    "sha256": "40d1405d95138be29652cd5049a37d2283cdc274e4e19994de9ac4d4a40e6971"
+  },
+  "note": "L1 语义指纹（连接器+端子表+控件名+子VI调用名）；由 tools/component_intake.py --apply 生成"
+}

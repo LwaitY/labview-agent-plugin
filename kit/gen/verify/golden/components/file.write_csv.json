@@ -1,0 +1,89 @@
+{
+  "schema": "component-golden/1",
+  "component": "file.write_csv",
+  "vi": "D:/labviewAI/components/vi/file/file_write_csv.vi",
+  "fingerprint": {
+    "connector": {
+      "pattern": "0x108",
+      "con_id": 4833,
+      "terminal_count": 10,
+      "slot_count": 16
+    },
+    "terminals": [
+      {
+        "name": "file path (dialog if empty)",
+        "dir": "input",
+        "kind": "Path",
+        "conNum": 0
+      },
+      {
+        "name": "format (%.3f)",
+        "dir": "input",
+        "kind": "String",
+        "conNum": 1
+      },
+      {
+        "name": "new file path (Not A Path if cancelled)",
+        "dir": "output",
+        "kind": "Path",
+        "conNum": 4
+      },
+      {
+        "name": "2D data",
+        "dir": "input",
+        "kind": "Array<NumFloat64>",
+        "conNum": 5
+      },
+      {
+        "name": "1D data",
+        "dir": "input",
+        "kind": "Array<NumFloat64>",
+        "conNum": 7
+      },
+      {
+        "name": "append to file? (new file:F)",
+        "dir": "input",
+        "kind": "Boolean",
+        "conNum": 9
+      },
+      {
+        "name": "error in (no error)",
+        "dir": "input",
+        "kind": "ErrorCluster",
+        "conNum": 11
+      },
+      {
+        "name": "transpose? (no:F)",
+        "dir": "input",
+        "kind": "Boolean",
+        "conNum": 12
+      },
+      {
+        "name": "delimiter (\\t)",
+        "dir": "input",
+        "kind": "String",
+        "conNum": 13
+      },
+      {
+        "name": "error out",
+        "dir": "output",
+        "kind": "ErrorCluster",
+        "conNum": 15
+      }
+    ],
+    "controls": [
+      "1D data",
+      "2D data",
+      "append to file? (new file:F)",
+      "delimiter (\\t)",
+      "error in (no error)",
+      "file path (dialog if empty)",
+      "format (%.3f)",
+      "prompt",
+      "transpose? (no:F)"
+    ],
+    "call_sites": [],
+    "sha256": "947a4d11b01db142528e84ec2416433b783ad0a16c70d85106f33492f61f7555"
+  },
+  "note": "L1 语义指纹（连接器+端子表+控件名+子VI调用名）；由 tools/component_intake.py --apply 生成"
+}

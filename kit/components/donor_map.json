@@ -1,0 +1,171 @@
+{
+  "schema_version": "donor-map/1",
+  "description": "P0/P1 组件到 vi.lib 现成 VI 的对齐映射（D-031 第 2 条，用户 2026-10-25 批准）。status=donor 的条目由 tools/registry_align.py 用 vi_ir 读 donor 连接器，重写 registry 的 terminals 并写 implementation；status=no_donor 的条目保持原样并记录原因。",
+  "labview_root": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025",
+  "mapping": {
+    "util.wait_ms": {
+      "status": "no_donor",
+      "reason": "LabVIEW 的 Wait (ms) 是基元节点，vi.lib 里没有对应 VI 可复制"
+    },
+    "util.elapsed_ms": {
+      "status": "no_donor",
+      "reason": "Tick Count / 时间戳是基元节点；语义需要自行组装，无单一 donor"
+    },
+    "python.exec_capture": {
+      "status": "donor",
+      "donor": "vi.lib/Platform/system.llb/System Exec.vi",
+      "required_overrides": {
+        "command line": true,
+        "expected output size  (4096)": false,
+        "run minimized? (F)": false,
+        "wait until completion? (T)": false,
+        "standard input": false,
+        "working directory": false
+      },
+      "note": "System Exec 一次调用同时给 return code / stdout / stderr，正是 exec_capture 要的语义"
+    },
+    "python.exec_json": {
+      "status": "donor",
+      "donor": "vi.lib/Platform/system.llb/System Exec.vi",
+      "required_overrides": {
+        "command line": true,
+        "expected output size  (4096)": false,
+        "run minimized? (F)": false,
+        "wait until completion? (T)": false,
+        "standard input": false,
+        "working directory": false
+      },
+      "note": "与 exec_capture 同一 donor（同一签名），差别只在调用方的参数编码约定"
+    },
+    "file.write_text": {
+      "status": "donor",
+      "donor": "vi.lib/Utility/file.llb/Write Characters To File.vi",
+      "required_overrides": {
+        "character string": true,
+        "file path (dialog if empty)": true,
+        "append to file? (new file:F)": false,
+        "convert eol? (no:F)": false
+      },
+      "note": "写任意文本；append/eol 两个开关暴露给调用方"
+    },
+    "file.read_text": {
+      "status": "donor",
+      "donor": "vi.lib/Utility/file.llb/Read Characters From File.vi",
+      "required_overrides": {
+        "file path (dialog if empty)": true,
+        "number of characters (all:-1)": false,
+        "start of read offset (chars.:0)": false,
+        "convert eol? (no:F)": false
+      }
+    },
+    "file.write_csv": {
+      "status": "donor",
+      "donor": "vi.lib/Utility/file.llb/Write Delimited Spreadsheet (DBL).vi",
+      "required_overrides": {
+        "file path (dialog if empty)": true,
+        "1D data": true,
+        "2D data": false,
+        "format (%.3f)": false,
+        "append to file? (new file:F)": false,
+        "transpose? (no:F)": false,
+        "delimiter (\\t)": false
+      },
+      "note": "默认分隔符是 TAB；North Star 要 CSV 时调用方显式传 delimiter=\",\""
+    },
+    "file.read_csv": {
+      "status": "donor",
+      "donor": "vi.lib/Utility/file.llb/Read Delimited Spreadsheet (DBL).vi",
+      "required_overrides": {
+        "file path (dialog if empty)": true,
+        "format (%.3f)": false,
+        "number of rows (all:-1)": false,
+        "start of read offset (chars.:0)": false,
+        "max characters/row  (no limit:0)": false,
+        "transpose? (F)": false,
+        "delimiter (\\t)": false
+      }
+    },
+    "visa.open": {
+      "status": "donor",
+      "donor": "vi.lib/Instr/_easyvisa.llb/Easy VISA Open.vi",
+      "dir_overrides": {
+        "resource name": "in",
+        "VISA refnum": "out"
+      },
+      "required_overrides": {
+        "resource name": true,
+        "error in (no error)": false
+      },
+      "note": "vi_ir 对 Refnum 方向判不出（direction=null），这里按 Easy VISA 语义显式指定"
+    },
+    "visa.write": {
+      "status": "donor",
+      "donor": "vi.lib/Instr/_easyvisa.llb/Easy VISA Write.vi",
+      "dir_overrides": {
+        "resource name": "in"
+      },
+      "required_overrides": {
+        "resource name": true,
+        "write buffer (&quot;*IDN?&quot;)": true,
+        "timeout (10sec)": false,
+        "error in (no error)": false
+      }
+    },
+    "visa.read": {
+      "status": "donor",
+      "donor": "vi.lib/Instr/_easyvisa.llb/Easy VISA Read.vi",
+      "dir_overrides": {
+        "resource name": "in"
+      },
+      "required_overrides": {
+        "resource name": true,
+        "bytes to read (1024)": false,
+        "timeout (10sec)": false,
+        "error in (no error)": false
+      }
+    },
+    "visa.query": {
+      "status": "donor",
+      "donor": "vi.lib/Instr/_easyvisa.llb/Easy VISA Write & Read.vi",
+      "dir_overrides": {
+        "resource name": "in"
+      },
+      "required_overrides": {
+        "resource name": true,
+        "write buffer (&quot;*IDN?&quot;)": true,
+        "bytes to read (1024)": false,
+        "timeout (10sec)": false,
+        "error in (no error)": false
+      },
+      "note": "一次调用完成写+读，North Star 的 SCPI 查询正是它"
+    },
+    "visa.close": {
+      "status": "no_donor",
+      "reason": "vi.lib 里 VISA Close 只有基元节点（_visa.llb 无 VISA Close.vi），无 VI 可复制"
+    },
+    "net.tcp_send_recv": {
+      "status": "no_donor",
+      "reason": "TCP Write Stream / TCP Read Stream 各自只做单向且连接器 12 端子、语义不同；无单一 donor 覆盖收发"
+    },
+    "visa.measure": {
+      "status": "no_donor",
+      "reason": "North Star 扩展组件（P2），当前实现依赖 query+parse，无单一 donor"
+    },
+    "parse.float_list": {
+      "status": "no_donor",
+      "reason": "需要扫描/拆分字符串的自行组装逻辑，vi.lib 无单一 VI 对应"
+    },
+    "stats.mean": {
+      "status": "no_donor",
+      "reason": "Mean (DBL).vi 只算平均，不含标准差；保留自研形状以免语义丢失"
+    },
+    "assert.compare": {
+      "status": "no_donor",
+      "reason": "断言/比较是组合逻辑，无单一 VI"
+    },
+    "string.compare": {
+      "status": "no_donor",
+      "reason": "字符串比较可用原语，但组件对外形状按调用方需要定义，无单一 donor"
+    }
+  }
+}

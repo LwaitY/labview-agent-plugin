@@ -1,0 +1,73 @@
+{
+  "schema": "component-golden/1",
+  "component": "file.read_text",
+  "vi": "D:/labviewAI/components/vi/file/file_read_text.vi",
+  "fingerprint": {
+    "connector": {
+      "pattern": "0xA0",
+      "con_id": 4820,
+      "terminal_count": 8,
+      "slot_count": 10
+    },
+    "terminals": [
+      {
+        "name": "file path (dialog if empty)",
+        "dir": "input",
+        "kind": "Path",
+        "conNum": 0
+      },
+      {
+        "name": "number of characters (all:-1)",
+        "dir": "input",
+        "kind": "NumInt32",
+        "conNum": 2
+      },
+      {
+        "name": "start of read offset (chars.:0)",
+        "dir": "input",
+        "kind": "NumInt32",
+        "conNum": 3
+      },
+      {
+        "name": "convert eol? (no:F)",
+        "dir": "input",
+        "kind": "Boolean",
+        "conNum": 5
+      },
+      {
+        "name": "new file path (NotAPath if cancelled)",
+        "dir": "output",
+        "kind": "Path",
+        "conNum": 6
+      },
+      {
+        "name": "character string",
+        "dir": "output",
+        "kind": "String",
+        "conNum": 7
+      },
+      {
+        "name": "EOF?",
+        "dir": "output",
+        "kind": "Boolean",
+        "conNum": 8
+      },
+      {
+        "name": "mark after read (chars.)",
+        "dir": "output",
+        "kind": "NumInt32",
+        "conNum": 9
+      }
+    ],
+    "controls": [
+      "convert eol? (no:F)",
+      "file path (dialog if empty)",
+      "number of characters (all:-1)",
+      "prompt",
+      "start of read offset (chars.:0)"
+    ],
+    "call_sites": [],
+    "sha256": "6d8df294214e019cac2178b173f3e04b8e8fc96a0dea769b12e8960c90657ce6"
+  },
+  "note": "L1 语义指纹（连接器+端子表+控件名+子VI调用名）；由 tools/component_intake.py --apply 生成"
+}

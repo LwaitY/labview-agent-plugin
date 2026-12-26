@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<VI _name="visa_query_bench.vi" description="L3 bench for visa.query: IDN query to sim socket, and failure with a bad resource.">
+  <Constant _name="resource ok" type="ref{Visa.Instr}" value="TCPIP0::127.0.0.1::5099::SOCKET" uid="4200" outputs="value:4200.value"/>
+  <Constant _name="resource bad" type="ref{Visa.Instr}" value="ASRL99::INSTR" uid="4400" outputs="value:4400.value"/>
+  <Constant _name="write buffer" type="string" value="*IDN?\0A" uid="4210" outputs="value:4210.value"/>
+  <Constant _name="bytes to read" type="uint32" value="11" uid="4211" outputs="value:4211.value"/>
+  <Constant _name="timeout ms" type="uint32" value="2000" uid="4212" outputs="value:4212.value"/>
+  <Call target="visa_query.vi" uid="4300" inputs="resource name:4200.value,write buffer (&quot;*IDN?&quot;):4210.value,bytes to read (1024):4211.value,timeout (10sec):4212.value" outputs="error out:4300.error out,read buffer:4300.read buffer"/>
+  <Indicator _name="query error" type="cluster{bool.status,int32.code,string.source}" uid="4310" value="[false,0,]" inputs="value:4300.error out"/>
+  <Indicator _name="query reply" type="string" uid="4311" value="" inputs="value:4300.read buffer"/>
+  <Call target="visa_query.vi" uid="4410" inputs="resource name:4400.value,write buffer (&quot;*IDN?&quot;):4210.value,bytes to read (1024):4211.value,timeout (10sec):4212.value" outputs="error out:4410.error out"/>
+  <Indicator _name="query error fail" type="cluster{bool.status,int32.code,string.source}" uid="4420" value="[false,0,]" inputs="value:4410.error out"/>
+</VI>
+

@@ -1,0 +1,429 @@
+{
+  "schema": "comp_fab/v1",
+  "id": "util.elapsed_ms",
+  "name_zh": "计算耗时（毫秒）",
+  "source_registry_sha": "4ab9365dad58823a81f2c74dc6a9086df59da326538d21d6d909646e7288c8f1",
+  "source_spec": "components/registry.json",
+  "status": "candidate",
+  "verified": false,
+  "needs": "G2",
+  "terminal_verdicts": [
+    {
+      "name": "t0",
+      "dir": "in",
+      "type": "Timestamp",
+      "mapped_type": "Timestamp",
+      "direction": "input",
+      "fp_samples": [
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "control",
+          "name": "t0",
+          "type": "Timestamp",
+          "fp_index": 0,
+          "sample_vi": "gen/tmp/lvmcp_probe/gen/sample_util_elapsed_ms.vi",
+          "sample_source": "mcp",
+          "verified_at": "2026-12-23T23:16:20+08:00"
+        },
+        {
+          "source": "gen\\extract\\mcp_sample_util_elapsed_ms",
+          "uid": 20000,
+          "kind": "control",
+          "name": "t0",
+          "type": "Timestamp"
+        }
+      ],
+      "type_def_sources": [
+        "gen\\extract\\mcp_sample_util_elapsed_ms",
+        "gen\\extract\\posread",
+        "gen\\extract\\velpos6",
+        "gen\\extract\\velpos7",
+        "gen\\extract\\velpos8",
+        "gen\\extract\\velpos9"
+      ],
+      "combo_covered": true,
+      "verdict": "offline",
+      "blockers": []
+    },
+    {
+      "name": "elapsed_ms",
+      "dir": "out",
+      "type": "I32",
+      "mapped_type": "NumInt32",
+      "direction": "output",
+      "fp_samples": [
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "indicator",
+          "name": "elapsed_ms",
+          "type": "NumInt32",
+          "fp_index": 0,
+          "sample_vi": "gen/tmp/lvmcp_probe/gen/sample_util_elapsed_ms.vi",
+          "sample_source": "mcp",
+          "verified_at": "2026-12-23T23:16:20+08:00"
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "indicator",
+          "name": "error",
+          "type": "NumInt32",
+          "fp_index": 1,
+          "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Analysis\\baseanly.llb\\Mean (DBL).vi",
+          "sample_source": "extract",
+          "verified_at": null
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "indicator",
+          "name": "mark after read (chars.)",
+          "type": "NumInt32",
+          "fp_index": 2,
+          "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Utility\\file.llb\\Read Characters From File.vi",
+          "sample_source": "extract",
+          "verified_at": null
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "indicator",
+          "name": "mark after read (chars.)",
+          "type": "NumInt32",
+          "fp_index": 2,
+          "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Utility\\file.llb\\Read Delimited Spreadsheet (DBL).vi",
+          "sample_source": "extract",
+          "verified_at": null
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "indicator",
+          "name": "return code",
+          "type": "NumInt32",
+          "fp_index": 3,
+          "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Platform\\system.llb\\System Exec.vi",
+          "sample_source": "extract",
+          "verified_at": null
+        },
+        {
+          "source": "gen\\extract\\A_now",
+          "uid": 1193,
+          "kind": "indicator",
+          "name": "返回类型 2",
+          "type": "NumInt32"
+        }
+      ],
+      "type_def_sources": [
+        "gen\\extract\\A_now",
+        "gen\\extract\\add",
+        "gen\\extract\\array_maxmin_rdx",
+        "gen\\extract\\array_maxmin_template",
+        "gen\\extract\\B_big",
+        "gen\\extract\\batch_array_maxmin"
+      ],
+      "combo_covered": true,
+      "verdict": "offline",
+      "blockers": []
+    },
+    {
+      "name": "error in",
+      "dir": "in",
+      "type": "Error Cluster",
+      "mapped_type": "ErrorCluster",
+      "direction": "input",
+      "fp_samples": [
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "control",
+          "name": "error in",
+          "type": "ErrorCluster",
+          "fp_index": 3,
+          "sample_vi": "gen/tmp/lvmcp_probe/gen/sample_assert_compare.vi",
+          "sample_source": "mcp",
+          "verified_at": "2026-12-23T23:16:20+08:00"
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "control",
+          "name": "error in",
+          "type": "ErrorCluster",
+          "fp_index": 3,
+          "sample_vi": "gen/tmp/lvmcp_probe/gen/sample_net_tcp_send_recv.vi",
+          "sample_source": "mcp",
+          "verified_at": "2026-12-23T23:16:20+08:00"
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "control",
+          "name": "error in",
+          "type": "ErrorCluster",
+          "fp_index": 2,
+          "sample_vi": "gen/tmp/lvmcp_probe/gen/sample_parse_float_list.vi",
+          "sample_source": "mcp",
+          "verified_at": "2026-12-23T23:16:20+08:00"
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "control",
+          "name": "error in",
+          "type": "ErrorCluster",
+          "fp_index": 1,
+          "sample_vi": "gen/tmp/lvmcp_probe/gen/sample_stats_mean.vi",
+          "sample_source": "mcp",
+          "verified_at": "2026-12-23T23:16:20+08:00"
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "control",
+          "name": "error in",
+          "type": "ErrorCluster",
+          "fp_index": 3,
+          "sample_vi": "gen/tmp/lvmcp_probe/gen/sample_string_compare.vi",
+          "sample_source": "mcp",
+          "verified_at": "2026-12-23T23:16:20+08:00"
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "control",
+          "name": "error in",
+          "type": "ErrorCluster",
+          "fp_index": 1,
+          "sample_vi": "gen/tmp/lvmcp_probe/gen/sample_util_elapsed_ms.vi",
+          "sample_source": "mcp",
+          "verified_at": "2026-12-23T23:16:20+08:00"
+        }
+      ],
+      "type_def_sources": [
+        "gen\\extract\\A_now",
+        "gen\\extract\\B_big",
+        "gen\\extract\\batch_file_read",
+        "gen\\extract\\batch_file_write",
+        "gen\\extract\\batch_subvi_vilib_callee",
+        "gen\\extract\\C_old"
+      ],
+      "combo_covered": true,
+      "verdict": "offline",
+      "blockers": []
+    },
+    {
+      "name": "error out",
+      "dir": "out",
+      "type": "Error Cluster",
+      "mapped_type": "ErrorCluster",
+      "direction": "output",
+      "fp_samples": [
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "indicator",
+          "name": "error out",
+          "type": "ErrorCluster",
+          "fp_index": 0,
+          "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Instr\\_easyvisa.llb\\Easy VISA Open.vi",
+          "sample_source": "extract",
+          "verified_at": null
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "indicator",
+          "name": "error out",
+          "type": "ErrorCluster",
+          "fp_index": 2,
+          "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Instr\\_easyvisa.llb\\Easy VISA Read.vi",
+          "sample_source": "extract",
+          "verified_at": null
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "indicator",
+          "name": "error out",
+          "type": "ErrorCluster",
+          "fp_index": 0,
+          "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Instr\\_easyvisa.llb\\Easy VISA Write & Read.vi",
+          "sample_source": "extract",
+          "verified_at": null
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "indicator",
+          "name": "error out",
+          "type": "ErrorCluster",
+          "fp_index": 0,
+          "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Instr\\_easyvisa.llb\\Easy VISA Write.vi",
+          "sample_source": "extract",
+          "verified_at": null
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "indicator",
+          "name": "error out",
+          "type": "ErrorCluster",
+          "fp_index": 2,
+          "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Platform\\system.llb\\System Exec.vi",
+          "sample_source": "extract",
+          "verified_at": null
+        },
+        {
+          "source": "components\\fp_samples.json",
+          "origin": "registry",
+          "uid": null,
+          "kind": "indicator",
+          "name": "error out",
+          "type": "ErrorCluster",
+          "fp_index": 5,
+          "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Utility\\file.llb\\Read Delimited Spreadsheet (DBL).vi",
+          "sample_source": "extract",
+          "verified_at": null
+        }
+      ],
+      "type_def_sources": [
+        "gen\\extract\\A_now",
+        "gen\\extract\\B_big",
+        "gen\\extract\\batch_file_read",
+        "gen\\extract\\batch_file_write",
+        "gen\\extract\\batch_subvi_vilib_callee",
+        "gen\\extract\\C_old"
+      ],
+      "combo_covered": true,
+      "verdict": "offline",
+      "blockers": []
+    }
+  ],
+  "connector_source": {
+    "donor": "gen\\extract\\mcp_sample_util_elapsed_ms",
+    "pattern": "0x78",
+    "con_id": 4815,
+    "cons_total": 12,
+    "signature": [
+      [
+        "ErrorCluster",
+        "output"
+      ],
+      [
+        "NumInt32",
+        "output"
+      ],
+      [
+        "ErrorCluster",
+        "input"
+      ],
+      [
+        "Timestamp",
+        "input"
+      ]
+    ]
+  },
+  "vi": "components\\candidates\\util.elapsed_ms\\util.elapsed_ms.vi",
+  "vi_size": 5727,
+  "golden_sha256": "b7cf8a1a127f8c6cf2c0e9d3d6a444ab78b72811e7ae35614b1600e659465171",
+  "self_check": {
+    "ok": true,
+    "checks": [
+      {
+        "check": "terminal_count",
+        "expected": 4,
+        "actual": 4,
+        "ok": true
+      },
+      {
+        "check": "signature_multiset",
+        "expected": "ErrorCluster:input|ErrorCluster:output|NumInt32:output|Timestamp:input",
+        "actual": "ErrorCluster:input|ErrorCluster:output|NumInt32:output|Timestamp:input",
+        "ok": true
+      },
+      {
+        "check": "terminal:t0",
+        "expected": {
+          "type": "Timestamp",
+          "direction": "input"
+        },
+        "actual": {
+          "type": "<matched>",
+          "direction": "<matched>"
+        },
+        "ok": true
+      },
+      {
+        "check": "terminal:elapsed_ms",
+        "expected": {
+          "type": "NumInt32",
+          "direction": "output"
+        },
+        "actual": {
+          "type": "<matched>",
+          "direction": "<matched>"
+        },
+        "ok": true
+      },
+      {
+        "check": "terminal:error in",
+        "expected": {
+          "type": "ErrorCluster",
+          "direction": "input"
+        },
+        "actual": {
+          "type": "<matched>",
+          "direction": "<matched>"
+        },
+        "ok": true
+      },
+      {
+        "check": "terminal:error out",
+        "expected": {
+          "type": "ErrorCluster",
+          "direction": "output"
+        },
+        "actual": {
+          "type": "<matched>",
+          "direction": "<matched>"
+        },
+        "ok": true
+      },
+      {
+        "check": "connector_non_empty",
+        "expected": "cons_total>0",
+        "actual": 12,
+        "ok": true
+      }
+    ],
+    "degradations": [
+      "vits_raw",
+      "cons_total_ne_items"
+    ]
+  },
+  "created_by": "tools/comp_fab.py",
+  "limits": [
+    "BD 逻辑未实现（候选件 = 端子/连接器正确的骨架，不含组件语义）",
+    "未加载、未运行、未 golden（needs=G2）"
+  ]
+}

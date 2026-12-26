@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VI _name="visa_close_bench.vi" description="L3 bench for visa.close: open a sim session with VISA Open and close through the component; failure path feeds a failed VISA Open error into the component.">
+  <Constant _name="resource ok" type="ref{Visa.Instr}" value="TCPIP0::127.0.0.1::5099::SOCKET" uid="4200" outputs="value:4200.value"/>
+  <Constant _name="resource bad" type="ref{Visa.Instr}" value="ASRL99::INSTR" uid="4400" outputs="value:4400.value"/>
+  <Constant _name="no error" type="cluster{bool.status,int32.code,string.source}" value="[false,0,]" uid="4500" outputs="value:4500.value"/>
+  <Node _name="VISA Open" uid="4210" inputs="VISA resource name:4200.value" outputs="error out:4210.error out,VISA resource name out:4210.VISA resource name out"/>
+  <Call target="visa_close.vi" uid="4300" inputs="session:4210.VISA resource name out,error in:4500.value" outputs="error out:4300.error out"/>
+  <Indicator _name="close error" type="cluster{bool.status,int32.code,string.source}" uid="4310" value="[false,0,]" inputs="value:4300.error out"/>
+  <Node _name="VISA Open" uid="4410" inputs="VISA resource name:4400.value" outputs="error out:4410.error out,VISA resource name out:4410.VISA resource name out"/>
+  <Call target="visa_close.vi" uid="4420" inputs="session:4410.VISA resource name out,error in:4410.error out" outputs="error out:4420.error out"/>
+  <Indicator _name="close error fail" type="cluster{bool.status,int32.code,string.source}" uid="4430" value="[false,0,]" inputs="value:4420.error out"/>
+</VI>

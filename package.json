@@ -1,0 +1,37 @@
+{
+  "name": "dsh-plugin-labview",
+  "version": "0.7.1",
+  "private": true,
+  "description": "DeepSeek Harness bundle for LabVIEW: lv_* tools (status / generate / open / run / read / set / vi_flow / AIXML / plan / regression), lvc_* real-machine core tools (status / open / run / read / set / gate / dialogs), six bundled labview-* skills via the DSH skill provider, and a self-contained kit (tools, gen/scripts, lib/pylabview + vendored AIXML composer, components) so the package runs without the source repo.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./core": "./core/index.js",
+    "./skills": "./skills.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "skills.js",
+    "cordis.patch.yml",
+    "lib",
+    "core",
+    "skills",
+    "kit",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "INSTALL.md",
+    "AGENTS.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT"
+}

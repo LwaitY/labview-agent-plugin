@@ -1,0 +1,46 @@
+{
+  "schema": "component-golden/1",
+  "component": "util.elapsed_ms",
+  "vi": "D:/labviewAI/components/vi/util/util_elapsed_ms.vi",
+  "fingerprint": {
+    "connector": {
+      "pattern": "0x78",
+      "con_id": 4815,
+      "terminal_count": 4,
+      "slot_count": 12
+    },
+    "terminals": [
+      {
+        "name": "error out",
+        "dir": "output",
+        "kind": "ErrorCluster",
+        "conNum": 0
+      },
+      {
+        "name": "elapsed_ms",
+        "dir": "output",
+        "kind": "NumInt32",
+        "conNum": 3
+      },
+      {
+        "name": "error in",
+        "dir": "input",
+        "kind": "ErrorCluster",
+        "conNum": 8
+      },
+      {
+        "name": "t0",
+        "dir": "input",
+        "kind": "Timestamp",
+        "conNum": 11
+      }
+    ],
+    "controls": [
+      "error in",
+      "t0"
+    ],
+    "call_sites": [],
+    "sha256": "8e8d88aeae68f21da5d3fb024f5c06216f32b01d1848df65915888b9dace7b57"
+  },
+  "note": "L1 语义指纹（连接器+端子表+控件名+子VI调用名）；由 tools/component_intake.py --apply 生成"
+}

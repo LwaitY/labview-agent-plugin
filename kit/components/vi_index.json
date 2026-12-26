@@ -1,0 +1,160 @@
+{
+  "schema": "component-vi-index/1",
+  "counts": {
+    "MATCH": 19
+  },
+  "rows": [
+    {
+      "id": "util.wait_ms",
+      "expected_path": "components/vi/util/util_wait_ms.vi",
+      "sha256": "0bad0e6d8b2b4a909959c047bf102337bc861a68f1333caa72f36ad7fb185aa3",
+      "bytes": 5464,
+      "terminals": 3,
+      "status": "MATCH"
+    },
+    {
+      "id": "file.write_text",
+      "expected_path": "components/vi/file/file_write_text.vi",
+      "sha256": "5de5cd27a87c5ab3984ffd48694f01013a49391ec3527c4919a27a7e8e8fcaed",
+      "bytes": 10935,
+      "terminals": 5,
+      "status": "MATCH"
+    },
+    {
+      "id": "file.read_text",
+      "expected_path": "components/vi/file/file_read_text.vi",
+      "sha256": "afc1107431e86c100addb5bc0841107b7108c75abda0fc605da07b5088050e16",
+      "bytes": 10554,
+      "terminals": 8,
+      "status": "MATCH"
+    },
+    {
+      "id": "util.elapsed_ms",
+      "expected_path": "components/vi/util/util_elapsed_ms.vi",
+      "sha256": "0e51f4bc5764279fac28bfefc1a45bdf3559ffa4830d9ec1314872228169d27e",
+      "bytes": 6379,
+      "terminals": 4,
+      "status": "MATCH"
+    },
+    {
+      "id": "python.exec_capture",
+      "expected_path": "components/vi/python/python_exec_capture.vi",
+      "sha256": "a04b5e962cec074d0fd7498f31d16d63b1ec3a842ac98ad3ce92398b703086c4",
+      "bytes": 10963,
+      "terminals": 11,
+      "status": "MATCH"
+    },
+    {
+      "id": "python.exec_json",
+      "expected_path": "components/vi/python/python_exec_json.vi",
+      "sha256": "dd4b420a2bbb11847d42c1e27c1c548fdde6bbe41eeda7034b2e8dcc62a2d6b2",
+      "bytes": 10960,
+      "terminals": 11,
+      "status": "MATCH"
+    },
+    {
+      "id": "visa.open",
+      "expected_path": "components/vi/visa/visa_open.vi",
+      "sha256": "d6e9bbcaffee190dd6c4f957e05cd9142bc0f72753a7f3d54fc0bb5fdafab489",
+      "bytes": 6737,
+      "terminals": 4,
+      "status": "MATCH"
+    },
+    {
+      "id": "visa.write",
+      "expected_path": "components/vi/visa/visa_write.vi",
+      "sha256": "2d04891bf3844905d51d132591ec6a203b69c76408cb531cc0bad4ae4c8495e0",
+      "bytes": 12699,
+      "terminals": 6,
+      "status": "MATCH"
+    },
+    {
+      "id": "visa.read",
+      "expected_path": "components/vi/visa/visa_read.vi",
+      "sha256": "a322e843020c56916b337001f98347225be698f3cefd3ac145baf26918532a0d",
+      "bytes": 12806,
+      "terminals": 7,
+      "status": "MATCH"
+    },
+    {
+      "id": "visa.close",
+      "expected_path": "components/vi/visa/visa_close.vi",
+      "sha256": "61256e490ca7d05f84d5990822fa26c6f952d721b84e6447cc6edf45632b37ab",
+      "bytes": 5870,
+      "terminals": 3,
+      "status": "MATCH"
+    },
+    {
+      "id": "visa.query",
+      "expected_path": "components/vi/visa/visa_query.vi",
+      "sha256": "48dbdce1500a5aac5338ed44e34883415ae26db02e81d0c0dfd23e9ddcd0b0ff",
+      "bytes": 8538,
+      "terminals": 9,
+      "status": "MATCH"
+    },
+    {
+      "id": "file.write_csv",
+      "expected_path": "components/vi/file/file_write_csv.vi",
+      "sha256": "eae61ed21829ede2bb5c941be214ee64ae909d6eb8fd6933a2ce7b7164ca8b02",
+      "bytes": 11010,
+      "terminals": 10,
+      "status": "MATCH"
+    },
+    {
+      "id": "file.read_csv",
+      "expected_path": "components/vi/file/file_read_csv.vi",
+      "sha256": "2b8ad6cf1d0d70346a2032bbb717d06364ee5698166fb11f0d95d553e86fd050",
+      "bytes": 13236,
+      "terminals": 14,
+      "status": "MATCH"
+    },
+    {
+      "id": "net.tcp_send_recv",
+      "expected_path": "components/vi/net/net_tcp_send_recv.vi",
+      "sha256": "c388ba2d108b1f5ea6f1f5de15e50c416aa8bfdfd8c51901e59ff26cd83dae25",
+      "bytes": 7221,
+      "terminals": 6,
+      "status": "MATCH"
+    },
+    {
+      "id": "visa.measure",
+      "expected_path": "components/vi/visa/visa_measure.vi",
+      "sha256": "65cecf91632d06b453fe8dc8ac644a6bf3c5f78ca53794e657ce2b557fb3139d",
+      "bytes": 9084,
+      "terminals": 6,
+      "status": "MATCH"
+    },
+    {
+      "id": "parse.float_list",
+      "expected_path": "components/vi/net/parse_float_list.vi",
+      "sha256": "34a4e60e22d243497bc6bd543b57a4829f1e34b08217b77c4d0f648f2e910c64",
+      "bytes": 7016,
+      "terminals": 5,
+      "status": "MATCH"
+    },
+    {
+      "id": "stats.mean",
+      "expected_path": "components/vi/util/stats_mean.vi",
+      "sha256": "830946a1cf642217849d43337a73c7ee33ed16cbdefd7d0f983d39a17c3f987e",
+      "bytes": 6242,
+      "terminals": 4,
+      "status": "MATCH"
+    },
+    {
+      "id": "assert.compare",
+      "expected_path": "components/vi/util/assert_compare.vi",
+      "sha256": "a4cfcd7e372247678afcd8605f7dbc8d4ad48a9ff59f4ac9e981d62667d259bf",
+      "bytes": 6218,
+      "terminals": 6,
+      "status": "MATCH"
+    },
+    {
+      "id": "string.compare",
+      "expected_path": "components/vi/util/string_compare.vi",
+      "sha256": "49dd541dc5c76a4ee13247a3bb119eb27acc6d46d576bca9128a12fc67e0bf3f",
+      "bytes": 6434,
+      "terminals": 6,
+      "status": "MATCH"
+    }
+  ]
+}

@@ -1,0 +1,1093 @@
+{
+  "schema": "labview-samples/v1",
+  "samples": [
+    {
+      "signature": "NumFloat64:input|NumFloat64:input|NumFloat64:output",
+      "pattern": "0x10",
+      "conId": 4802,
+      "con_num": [
+        0,
+        1,
+        2
+      ],
+      "term_order": [
+        "结果",
+        "输入B",
+        "输入A"
+      ],
+      "sample_vi": "gen\\templates\\sub_add_template.vi",
+      "source": "synthetic:not G2-verified",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "Array<NumFloat64>:input|NumFloat64:output",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        2,
+        10
+      ],
+      "term_order": [
+        "数值",
+        "数组"
+      ],
+      "sample_vi": "gen\\templates\\Test-SubVI-Add.vi",
+      "source": "synthetic:not G2-verified",
+      "verified_at": null,
+      "lv_version": "23.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "Boolean:input|Boolean:output|NumInt32:input|NumInt32:input|NumInt32:output|Path:input|Path:output|String:output",
+      "pattern": "0xA0",
+      "conId": 4820,
+      "con_num": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "term_order": [
+        "file path (dialog if empty)",
+        "number of characters (all:-1)",
+        "start of read offset (chars.:0)",
+        "convert eol? (no:F)",
+        "new file path (NotAPath if cancelled)",
+        "character string",
+        "EOF?",
+        "mark after read (chars.)"
+      ],
+      "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Utility\\file.llb\\Read Characters From File.vi",
+      "source": "ni-vi.lib:direct（D-033，未复制）",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "Boolean:input|Boolean:input|Path:input|Path:output|String:input",
+      "pattern": "0x50",
+      "conId": 4810,
+      "con_num": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "term_order": [
+        "convert eol? (no:F)",
+        "new file path (Not A Path if cancelled)",
+        "append to file? (new file:F)",
+        "character string",
+        "file path (dialog if empty)"
+      ],
+      "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Utility\\file.llb\\Write Characters To File.vi",
+      "source": "ni-vi.lib:direct（D-033：证据取自 NI 安装目录，未复制、未入库）",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "Array<NumFloat64>:output|Array<NumFloat64>:output|Boolean:input|Boolean:output|ErrorCluster:input|ErrorCluster:output|NumInt32:input|NumInt32:input|NumInt32:input|NumInt32:output|Path:input|Path:output|String:input|String:input",
+      "pattern": "0x108",
+      "conId": 4833,
+      "con_num": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "term_order": [
+        "file path (dialog if empty)",
+        "format (%.3f)",
+        "new file path (Not A Path if cancelled)",
+        "number of rows (all:-1)",
+        "all rows",
+        "start of read offset (chars.:0)",
+        "first row",
+        "max characters/row  (no limit:0)",
+        "mark after read (chars.)",
+        "error in (no error)",
+        "transpose? (F)",
+        "delimiter (\\t)",
+        "EOF?",
+        "error out"
+      ],
+      "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Utility\\file.llb\\Read Delimited Spreadsheet (DBL).vi",
+      "source": "ni-vi.lib:direct（D-033：证据取自 NI 安装目录，未复制、未入库）",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "Array<NumFloat64>:input|Array<NumFloat64>:input|Boolean:input|Boolean:input|ErrorCluster:input|ErrorCluster:output|Path:input|Path:output|String:input|String:input",
+      "pattern": "0x108",
+      "conId": 4833,
+      "con_num": [
+        0,
+        1,
+        4,
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        15
+      ],
+      "term_order": [
+        "file path (dialog if empty)",
+        "format (%.3f)",
+        "new file path (Not A Path if cancelled)",
+        "2D data",
+        "1D data",
+        "append to file? (new file:F)",
+        "error in (no error)",
+        "transpose? (no:F)",
+        "delimiter (\\t)",
+        "error out"
+      ],
+      "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Utility\\file.llb\\Write Delimited Spreadsheet (DBL).vi",
+      "source": "ni-vi.lib:direct（D-033：证据取自 NI 安装目录，未复制、未入库）",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "Boolean:input|Boolean:input|ErrorCluster:input|ErrorCluster:output|NumInt32:output|NumUInt32:input|Path:input|String:input|String:input|String:output|String:output",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "return code",
+        "standard error",
+        "standard output",
+        "expected output size  (4096)",
+        "run minimized? (F)",
+        "wait until completion? (T)",
+        "error in (no error)",
+        "working directory",
+        "standard input",
+        "command line"
+      ],
+      "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Platform\\system.llb\\System Exec.vi",
+      "source": "ni-vi.lib:direct（D-033：证据取自 NI 安装目录，未复制、未入库）",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|Refnum:input|Refnum:output",
+      "pattern": "0x28",
+      "conId": 4805,
+      "con_num": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "term_order": [
+        "error out",
+        "VISA refnum",
+        "error in (no error)",
+        "resource name"
+      ],
+      "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Instr\\_easyvisa.llb\\Easy VISA Open.vi",
+      "source": "ni-vi.lib:direct（D-033：证据取自 NI 安装目录，未复制、未入库）",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|NumUInt32:input|NumUInt32:input|NumUInt32:output|NumUInt32:output|Refnum:input|String:input|String:output",
+      "pattern": "0xD0",
+      "conId": 4826,
+      "con_num": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "term_order": [
+        "error out",
+        "read return count",
+        "write return count",
+        "read buffer",
+        "bytes to read (1024)",
+        "error in (no error)",
+        "timeout (10sec)",
+        "write buffer (\"*IDN?\")",
+        "resource name"
+      ],
+      "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Instr\\_easyvisa.llb\\Easy VISA Write & Read.vi",
+      "source": "ni-vi.lib:direct（D-033：证据取自 NI 安装目录，未复制、未入库）",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|NumUInt32:input|NumUInt32:input|NumUInt32:output|Refnum:input|String:output",
+      "pattern": "0x60",
+      "conId": 4812,
+      "con_num": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "term_order": [
+        "error out",
+        "return count",
+        "read buffer",
+        "error in (no error)",
+        "timeout (10sec)",
+        "bytes to read (1024)",
+        "resource name"
+      ],
+      "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Instr\\_easyvisa.llb\\Easy VISA Read.vi",
+      "source": "ni-vi.lib:direct（D-033：证据取自 NI 安装目录，未复制、未入库）",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|NumUInt32:input|NumUInt32:output|Refnum:input|String:input",
+      "pattern": "0x60",
+      "conId": 4812,
+      "con_num": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "term_order": [
+        "error out",
+        "write return count",
+        "error in (no error)",
+        "timeout (10sec)",
+        "write buffer (\"*IDN?\")",
+        "resource name"
+      ],
+      "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Instr\\_easyvisa.llb\\Easy VISA Write.vi",
+      "source": "ni-vi.lib:direct（D-033：证据取自 NI 安装目录，未复制、未入库）",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "Boolean:input|Boolean:output|NumInt32:input|NumInt32:input|NumInt32:output|Path:input|Path:output|String:output",
+      "pattern": "0xA0",
+      "conId": 4820,
+      "con_num": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "term_order": [
+        "file path (dialog if empty)",
+        "number of characters (all:-1)",
+        "start of read offset (chars.:0)",
+        "convert eol? (no:F)",
+        "new file path (NotAPath if cancelled)",
+        "character string",
+        "EOF?",
+        "mark after read (chars.)"
+      ],
+      "sample_vi": "gen\\tmp\\donor_samples\\sample_file_read_text.vi",
+      "source": "synthetic:not G2-verified",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "Array<NumFloat64>:input|Array<NumFloat64>:input|Boolean:input|Boolean:input|ErrorCluster:input|ErrorCluster:output|Path:input|Path:output|String:input|String:input",
+      "pattern": "0x108",
+      "conId": 4833,
+      "con_num": [
+        0,
+        1,
+        4,
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        15
+      ],
+      "term_order": [
+        "file path (dialog if empty)",
+        "format (%.3f)",
+        "new file path (Not A Path if cancelled)",
+        "2D data",
+        "1D data",
+        "append to file? (new file:F)",
+        "error in (no error)",
+        "transpose? (no:F)",
+        "delimiter (\\t)",
+        "error out"
+      ],
+      "sample_vi": "gen\\tmp\\donor_samples\\sample_file_write_csv.vi",
+      "source": "synthetic:not G2-verified",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "Boolean:input|Boolean:input|Path:input|Path:output|String:input",
+      "pattern": "0x50",
+      "conId": 4810,
+      "con_num": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "term_order": [
+        "convert eol? (no:F)",
+        "new file path (Not A Path if cancelled)",
+        "append to file? (new file:F)",
+        "character string",
+        "file path (dialog if empty)"
+      ],
+      "sample_vi": "gen\\tmp\\donor_samples\\sample_file_write_text.vi",
+      "source": "synthetic:not G2-verified",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "Boolean:input|Boolean:input|ErrorCluster:input|ErrorCluster:output|NumInt32:output|NumUInt32:input|Path:input|String:input|String:input|String:output|String:output",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "return code",
+        "standard error",
+        "standard output",
+        "expected output size  (4096)",
+        "run minimized? (F)",
+        "wait until completion? (T)",
+        "error in (no error)",
+        "working directory",
+        "standard input",
+        "command line"
+      ],
+      "sample_vi": "gen\\tmp\\donor_samples\\sample_python_exec_capture.vi",
+      "source": "synthetic:not G2-verified",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "Boolean:input|Boolean:input|ErrorCluster:input|ErrorCluster:output|NumInt32:output|NumUInt32:input|Path:input|String:input|String:input|String:output|String:output",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "return code",
+        "standard error",
+        "standard output",
+        "expected output size  (4096)",
+        "run minimized? (F)",
+        "wait until completion? (T)",
+        "error in (no error)",
+        "working directory",
+        "standard input",
+        "command line"
+      ],
+      "sample_vi": "gen\\tmp\\donor_samples\\sample_python_exec_json.vi",
+      "source": "synthetic:not G2-verified",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|Refnum:input|Refnum:output",
+      "pattern": "0x28",
+      "conId": 4805,
+      "con_num": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "term_order": [
+        "error out",
+        "VISA refnum",
+        "error in (no error)",
+        "resource name"
+      ],
+      "sample_vi": "gen\\tmp\\donor_samples\\sample_visa_open.vi",
+      "source": "synthetic:not G2-verified",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|NumUInt32:input|NumUInt32:input|NumUInt32:output|NumUInt32:output|Refnum:input|String:input|String:output",
+      "pattern": "0xD0",
+      "conId": 4826,
+      "con_num": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "term_order": [
+        "error out",
+        "read return count",
+        "write return count",
+        "read buffer",
+        "bytes to read (1024)",
+        "error in (no error)",
+        "timeout (10sec)",
+        "write buffer (\"*IDN?\")",
+        "resource name"
+      ],
+      "sample_vi": "gen\\tmp\\donor_samples\\sample_visa_query.vi",
+      "source": "synthetic:not G2-verified",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|NumInt32:input",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        8,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "error in (no error)",
+        "Code"
+      ],
+      "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Platform\\Bluetooth.llb\\Bluetooth Generate Error Cluster.vi",
+      "source": "ni-vi.lib:direct（D-033，未复制）",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|Refnum:input",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        8,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "error in (no error)",
+        "reference"
+      ],
+      "sample_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Platform\\storage\\Storage.llb\\CloseDataStorageRefnum.vi",
+      "source": "ni-vi.lib:direct（D-033，未复制）",
+      "verified_at": null,
+      "lv_version": "25.0.0",
+      "host_lv_version": null
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|NumInt32:output|Timestamp:input",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        3,
+        8,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "elapsed_ms",
+        "error in",
+        "t0"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_util_elapsed_ms.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-23T23:17:42+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|NumUInt16:input|String:input|String:input|String:output",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "response",
+        "error in",
+        "payload",
+        "port",
+        "host"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_net_tcp_send_recv.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-23T23:17:42+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "Array<NumFloat64>:output|ErrorCluster:input|ErrorCluster:output|NumInt32:input|NumInt32:input|Refnum:input",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "samples",
+        "error in",
+        "interval_ms",
+        "count",
+        "session"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_visa_measure.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-23T23:17:42+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "Array<NumFloat64>:output|ErrorCluster:input|ErrorCluster:output|String:input|String:input",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        3,
+        8,
+        10,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "values",
+        "error in",
+        "delimiter",
+        "text"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_parse_float_list.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-23T23:17:42+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "Array<NumFloat64>:input|ErrorCluster:input|ErrorCluster:output|NumFloat64:output",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        3,
+        8,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "mean",
+        "error in",
+        "values"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_stats_mean.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-23T23:17:42+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "Boolean:output|ErrorCluster:input|ErrorCluster:output|NumFloat64:input|NumFloat64:input|NumFloat64:input",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "pass",
+        "error in",
+        "tolerance",
+        "expected",
+        "actual"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_assert_compare.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-23T23:17:42+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "Boolean:input|Boolean:output|ErrorCluster:input|ErrorCluster:output|String:input|String:input",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "equal",
+        "error in",
+        "case_sensitive",
+        "expected",
+        "text"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_string_compare.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-23T23:17:42+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "Array<NumFloat64>:input|Array<NumFloat64>:input|Boolean:input|Boolean:input|ErrorCluster:input|ErrorCluster:output|Path:input|Path:output|String:input|String:input",
+      "pattern": "0x108",
+      "conId": 4833,
+      "con_num": [
+        0,
+        1,
+        4,
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        15
+      ],
+      "term_order": [
+        "file path (dialog if empty)",
+        "format (%.3f)",
+        "new file path (Not A Path if cancelled)",
+        "2D data",
+        "1D data",
+        "append to file? (new file:F)",
+        "error in (no error)",
+        "transpose? (no:F)",
+        "delimiter (\\t)",
+        "error out"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_file_write_csv_mcp.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-23T23:17:42+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|NumUInt32:input|NumUInt32:input|NumUInt32:output|NumUInt32:output|Refnum:input|String:input|String:output",
+      "pattern": "0xD0",
+      "conId": 4826,
+      "con_num": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "term_order": [
+        "error out",
+        "read return count",
+        "write return count",
+        "read buffer",
+        "bytes to read (1024)",
+        "error in (no error)",
+        "timeout (10sec)",
+        "write buffer (\"*IDN?\")",
+        "resource name"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_visa_query_mcp.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-23T23:17:42+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|Refnum:input",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        8,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "error in",
+        "session"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_visa_close_mcp.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-23T23:17:42+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|Refnum:input|Refnum:output",
+      "pattern": "0x28",
+      "conId": 4805,
+      "con_num": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "term_order": [
+        "error out",
+        "VISA refnum",
+        "error in (no error)",
+        "resource name"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_visa_open_mcp.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-23T23:17:42+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|NumInt32:input",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        8,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "error in",
+        "ms"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_util_wait_ms.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-24T11:55:48+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "Boolean:input|Boolean:input|Path:input|Path:output|String:input",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "term_order": [
+        "new file path (Not A Path if cancelled)",
+        "convert eol? (no:F)",
+        "append to file? (new file:F)",
+        "character string",
+        "file path (dialog if empty)"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_file_write_text.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-24T11:55:48+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "Boolean:input|Boolean:output|NumInt32:input|NumInt32:input|NumInt32:output|Path:input|Path:output|String:output",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "term_order": [
+        "mark after read (chars.)",
+        "EOF?",
+        "character string",
+        "new file path (NotAPath if cancelled)",
+        "convert eol? (no:F)",
+        "start of read offset (chars.:0)",
+        "number of characters (all:-1)",
+        "file path (dialog if empty)"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_file_read_text.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-24T11:55:48+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "Boolean:input|Boolean:input|ErrorCluster:input|ErrorCluster:output|NumInt32:output|NumUInt32:input|Path:input|String:input|String:input|String:output|String:output",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "return code",
+        "standard error",
+        "standard output",
+        "expected output size (4096)",
+        "run minimized? (F)",
+        "wait until completion? (T)",
+        "error in (no error)",
+        "working directory",
+        "standard input",
+        "command line"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_python_exec_capture.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-24T11:55:48+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "Boolean:input|Boolean:input|ErrorCluster:input|ErrorCluster:output|NumInt32:output|NumUInt32:input|Path:input|String:input|String:input|String:output|String:output",
+      "pattern": "0x78",
+      "conId": 4815,
+      "con_num": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "term_order": [
+        "error out",
+        "return code",
+        "standard error",
+        "standard output",
+        "expected output size (4096)",
+        "run minimized? (F)",
+        "wait until completion? (T)",
+        "error in (no error)",
+        "working directory",
+        "standard input",
+        "command line"
+      ],
+      "sample_vi": "gen\\tmp\\lvmcp_probe\\gen\\sample_python_exec_json.vi",
+      "source": "mcp:aixml-pylabview+LabVIEW-load",
+      "verified_at": "2026-12-24T12:22:40+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|NumUInt32:input|NumUInt32:output|Refnum:input|String:input",
+      "pattern": "0x60",
+      "conId": 4812,
+      "con_num": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "term_order": [
+        "error out",
+        "write return count",
+        "error in (no error)",
+        "timeout (10sec)",
+        "write buffer (\"*IDN?\")",
+        "resource name"
+      ],
+      "sample_vi": "gen\\tmp\\donor_samples\\sample_visa_write.vi",
+      "source": "donor:vi.lib-staged+LabVIEW-load",
+      "verified_at": "2026-12-24T22:06:00+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "ErrorCluster:input|ErrorCluster:output|NumUInt32:input|NumUInt32:input|NumUInt32:output|Refnum:input|String:output",
+      "pattern": "0x60",
+      "conId": 4812,
+      "con_num": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "term_order": [
+        "error out",
+        "return count",
+        "read buffer",
+        "error in (no error)",
+        "timeout (10sec)",
+        "bytes to read (1024)",
+        "resource name"
+      ],
+      "sample_vi": "gen\\tmp\\donor_samples\\sample_visa_read.vi",
+      "source": "donor:vi.lib-staged+LabVIEW-load",
+      "verified_at": "2026-12-24T22:06:00+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    },
+    {
+      "signature": "Array<NumFloat64>:output|Array<NumFloat64>:output|Boolean:input|Boolean:output|ErrorCluster:input|ErrorCluster:output|NumInt32:input|NumInt32:input|NumInt32:input|NumInt32:output|Path:input|Path:output|String:input|String:input",
+      "pattern": "0x108",
+      "conId": 4833,
+      "con_num": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "term_order": [
+        "file path (dialog if empty)",
+        "format (%.3f)",
+        "new file path (Not A Path if cancelled)",
+        "number of rows (all:-1)",
+        "all rows",
+        "start of read offset (chars.:0)",
+        "first row",
+        "max characters/row  (no limit:0)",
+        "mark after read (chars.)",
+        "error in (no error)",
+        "transpose? (F)",
+        "delimiter (\\t)",
+        "EOF?",
+        "error out"
+      ],
+      "sample_vi": "gen\\tmp\\donor_samples\\sample_file_read_csv.vi",
+      "source": "donor:vi.lib-staged+LabVIEW-load",
+      "verified_at": "2026-12-24T22:06:00+08:00",
+      "lv_version": "25.0.0",
+      "host_lv_version": "25.1f0"
+    }
+  ]
+}

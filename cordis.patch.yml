@@ -1,0 +1,13 @@
+- insert:
+    - id: labview
+      name: 'dsh-plugin-labview'
+      config:
+        python: 'python'
+        timeoutMs: 300000
+    - id: labview-core
+      name: 'dsh-plugin-labview/core'
+      config:
+        python: 'python'
+        timeoutMs: 300000
+    - id: labview-skills
+      name: 'dsh-plugin-labview/skills'

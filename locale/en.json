@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "LabVIEW console",
+    "description": "Drive LabVIEW from a DSH session: 11 lv_* tools (generate/open/run/read/set/vi_flow/AIXML/plan/regression) + 7 lvc_* real-machine core tools (status/open/run/read/set/gate/dialogs) + 6 bundled labview-* skills + a self-contained offline kit.",
+    "detail": "docs/DETAIL.md"
+  }
+}

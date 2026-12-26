@@ -1,0 +1,8 @@
+# Binary assets (keep them untouched by line-ending normalization)
+*.vi binary
+*.png binary
+*.bin binary
+*.zip binary
+*.dll binary
+*.exe binary
+*.ico binary

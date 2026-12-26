@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-22T12:55:00+08:00",
+  "components": [
+    {
+      "id": "util.wait_ms",
+      "name_zh": "等待毫秒",
+      "category": "util",
+      "vi_path": "components/vi/util/util_wait_ms.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "ms", "dir": "in", "type": "I32", "required": true},
+        {"name": "error in", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "error out", "dir": "out", "type": "Error Cluster"}
+      ],
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/util.wait_ms.json",
+      "examples": ["ms=100", "{\"ms\": 100}"],
+      "risks": ["阻塞调用：>1000ms 时建议在循环外使用或拆 timed loop"],
+      "verified": true,
+      "verified_at": "2026-12-24T20:54:50+08:00",
+      "evidence": [
+        "gen/tmp/intake/util.wait_ms/INTAKE.md",
+        "gen/verify/golden/components/util.wait_ms.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_util_wait_ms_20261224.log"
+      ]
+    },
+    {
+      "id": "file.write_text",
+      "name_zh": "写文本文件（自动建目录）",
+      "category": "file",
+      "vi_path": "components/vi/file/file_write_text.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "convert eol? (no:F)", "dir": "in", "type": "Bool", "required": false},
+        {"name": "new file path (Not A Path if cancelled)", "dir": "out", "type": "Path"},
+        {"name": "append to file? (new file:F)", "dir": "in", "type": "Bool", "required": false},
+        {"name": "character string", "dir": "in", "type": "String", "required": true},
+        {"name": "file path (dialog if empty)", "dir": "in", "type": "Path", "required": true}
+      ],
+      "implementation": {"kind": "vilib_copy", "donor_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Utility\\file.llb\\Write Characters To File.vi", "pattern": "0x50", "con_id": 4810, "terminal_count": 5},
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/file.write_text.json",
+      "examples": ["path=gen/tmp/demo.txt, text=hello"],
+      "risks": ["中文路径需 UTF-8 编码约定；覆盖写无备份"],
+      "verified": true,
+      "verified_at": "2026-12-24T20:54:50+08:00",
+      "evidence": [
+        "gen/tmp/intake/file.write_text/INTAKE.md",
+        "gen/verify/golden/components/file.write_text.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_file_write_text_20261224.log"
+      ]
+    },
+    {
+      "id": "file.read_text",
+      "name_zh": "读文本文件",
+      "category": "file",
+      "vi_path": "components/vi/file/file_read_text.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "file path (dialog if empty)", "dir": "in", "type": "Path", "required": true},
+        {"name": "number of characters (all:-1)", "dir": "in", "type": "I32", "required": false},
+        {"name": "start of read offset (chars.:0)", "dir": "in", "type": "I32", "required": false},
+        {"name": "convert eol? (no:F)", "dir": "in", "type": "Bool", "required": false},
+        {"name": "new file path (NotAPath if cancelled)", "dir": "out", "type": "Path"},
+        {"name": "character string", "dir": "out", "type": "String"},
+        {"name": "EOF?", "dir": "out", "type": "Bool"},
+        {"name": "mark after read (chars.)", "dir": "out", "type": "I32"}
+      ],
+      "implementation": {"kind": "vilib_copy", "donor_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Utility\\file.llb\\Read Characters From File.vi", "pattern": "0xA0", "con_id": 4820, "terminal_count": 8},
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/file.read_text.json",
+      "examples": ["path=gen/tmp/demo.txt"],
+      "risks": ["大文件一次性读入内存"],
+      "verified": true,
+      "verified_at": "2026-12-24T20:54:50+08:00",
+      "evidence": [
+        "gen/tmp/intake/file.read_text/INTAKE.md",
+        "gen/verify/golden/components/file.read_text.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_file_read_text_20261224.log"
+      ]
+    },
+    {
+      "id": "util.elapsed_ms",
+      "name_zh": "计算耗时（毫秒）",
+      "category": "util",
+      "vi_path": "components/vi/util/util_elapsed_ms.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "t0", "dir": "in", "type": "Timestamp", "required": true},
+        {"name": "elapsed_ms", "dir": "out", "type": "I32"},
+        {"name": "error in", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "error out", "dir": "out", "type": "Error Cluster"}
+      ],
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/util.elapsed_ms.json",
+      "examples": ["t0=2026-10-22T12:00:00"],
+      "risks": ["使用 Tick Count(ms) 时跨 49.7 天回绕"],
+      "verified": true,
+      "verified_at": "2026-12-24T20:54:50+08:00",
+      "evidence": [
+        "gen/tmp/intake/util.elapsed_ms/INTAKE.md",
+        "gen/verify/golden/components/util.elapsed_ms.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_util_elapsed_ms_20261224.log"
+      ]
+    },
+    {
+      "id": "python.exec_capture",
+      "name_zh": "System Exec 执行命令并捕获 stdout",
+      "category": "python",
+      "vi_path": "components/vi/python/python_exec_capture.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "error out", "dir": "out", "type": "Error Cluster"},
+        {"name": "return code", "dir": "out", "type": "I32"},
+        {"name": "standard error", "dir": "out", "type": "String"},
+        {"name": "standard output", "dir": "out", "type": "String"},
+        {"name": "expected output size (4096)", "dir": "in", "type": "U32", "required": false},
+        {"name": "run minimized? (F)", "dir": "in", "type": "Bool", "required": false},
+        {"name": "wait until completion? (T)", "dir": "in", "type": "Bool", "required": false},
+        {"name": "error in (no error)", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "working directory", "dir": "in", "type": "Path", "required": false},
+        {"name": "standard input", "dir": "in", "type": "String", "required": false},
+        {"name": "command line", "dir": "in", "type": "String", "required": true}
+      ],
+      "implementation": {"kind": "vilib_copy", "donor_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Platform\\system.llb\\System Exec.vi", "pattern": "0x78", "con_id": 4815, "terminal_count": 11},
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/python.exec_capture.json",
+      "examples": ["command=python -c \"print(1+1)\""],
+      "risks": ["命令行引号/中文编码；子进程继承工作目录；无超时直接挂死"],
+      "verified": true,
+      "verified_at": "2026-12-24T13:12:00+08:00",
+      "evidence": [
+        "gen/tmp/intake/python.exec_capture/INTAKE.md",
+        "gen/verify/golden/components/python.exec_capture.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_python_exec_capture_20261224.log"
+      ]
+    },
+    {
+      "id": "python.exec_json",
+      "name_zh": "执行命令并把 stdout 解析为 JSON",
+      "category": "python",
+      "vi_path": "components/vi/python/python_exec_json.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "error out", "dir": "out", "type": "Error Cluster"},
+        {"name": "return code", "dir": "out", "type": "I32"},
+        {"name": "standard error", "dir": "out", "type": "String"},
+        {"name": "standard output", "dir": "out", "type": "String"},
+        {"name": "expected output size (4096)", "dir": "in", "type": "U32", "required": false},
+        {"name": "run minimized? (F)", "dir": "in", "type": "Bool", "required": false},
+        {"name": "wait until completion? (T)", "dir": "in", "type": "Bool", "required": false},
+        {"name": "error in (no error)", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "working directory", "dir": "in", "type": "Path", "required": false},
+        {"name": "standard input", "dir": "in", "type": "String", "required": false},
+        {"name": "command line", "dir": "in", "type": "String", "required": true}
+      ],
+      "implementation": {"kind": "vilib_copy", "donor_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Platform\\system.llb\\System Exec.vi", "pattern": "0x78", "con_id": 4815, "terminal_count": 11},
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/python.exec_json.json",
+      "examples": ["command=python -c \"import json;print(json.dumps({'x': 1}))\""],
+      "risks": ["输出非单一 JSON 时解析失败；解析走 LabVIEW JSON API，需 2019+"],
+      "verified": true,
+      "verified_at": "2026-12-24T13:12:00+08:00",
+      "evidence": [
+        "gen/tmp/intake/python.exec_json/INTAKE.md",
+        "gen/verify/golden/components/python.exec_json.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_python_exec_capture_20261224.log"
+      ]
+    },
+    {
+      "id": "visa.open",
+      "name_zh": "VISA 打开会话",
+      "category": "visa",
+      "vi_path": "components/vi/visa/visa_open.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "error out", "dir": "out", "type": "Error Cluster"},
+        {"name": "VISA refnum", "dir": "out", "type": "VISA Refnum"},
+        {"name": "error in (no error)", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "resource name", "dir": "in", "type": "VISA Refnum", "required": true}
+      ],
+      "implementation": {"kind": "vilib_copy", "donor_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Instr\\_easyvisa.llb\\Easy VISA Open.vi", "pattern": "0x28", "con_id": 4805, "terminal_count": 4, "dir_overrides": {"resource name": "in", "VISA refnum": "out"}},
+      "depends_on": ["ni-visa>=2024 (32-bit runtime)"],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/visa.open.json",
+      "examples": ["resource=TCPIP::127.0.0.1::5025::SOCKET", "resource=ASRL3::INSTR"],
+      "risks": ["32 位宿主必须装 32 位 VISA 运行时", "SCPI 仪器未开终端字符时会挂死"],
+      "verified": true,
+      "verified_at": "2026-12-24T09:12:10+08:00",
+      "evidence": [
+        "gen/tmp/intake/visa.open/INTAKE.md",
+        "gen/verify/golden/components/visa.open.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_visa_20261224.log"
+      ]
+    },
+    {
+      "id": "visa.write",
+      "name_zh": "VISA 写命令",
+      "category": "visa",
+      "vi_path": "components/vi/visa/visa_write.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "error out", "dir": "out", "type": "Error Cluster"},
+        {"name": "write return count", "dir": "out", "type": "U32"},
+        {"name": "error in (no error)", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "timeout (10sec)", "dir": "in", "type": "U32", "required": false},
+        {"name": "write buffer (\"*IDN?\")", "dir": "in", "type": "String", "required": true},
+        {"name": "resource name", "dir": "in", "type": "VISA Refnum", "required": true}
+      ],
+      "implementation": {"kind": "vilib_copy", "donor_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Instr\\_easyvisa.llb\\Easy VISA Write.vi", "pattern": "0x60", "con_id": 4812, "terminal_count": 6, "dir_overrides": {"resource name": "in"}},
+      "depends_on": ["ni-visa>=2024 (32-bit runtime)"],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/visa.write.json",
+      "examples": ["session=<ref>, data=*IDN?\\n"],
+      "risks": ["终止符约定（\\n / \\r\\n）必须与仪器一致"],
+      "verified": true,
+      "verified_at": "2026-12-24T22:09:30+08:00",
+      "evidence": [
+        "gen/tmp/intake/visa.write/INTAKE.md",
+        "gen/verify/golden/components/visa.write.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_visa_write_20261224.log"
+      ]
+    },
+    {
+      "id": "visa.read",
+      "name_zh": "VISA 读响应",
+      "category": "visa",
+      "vi_path": "components/vi/visa/visa_read.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "error out", "dir": "out", "type": "Error Cluster"},
+        {"name": "return count", "dir": "out", "type": "U32"},
+        {"name": "read buffer", "dir": "out", "type": "String"},
+        {"name": "error in (no error)", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "timeout (10sec)", "dir": "in", "type": "U32", "required": false},
+        {"name": "bytes to read (1024)", "dir": "in", "type": "U32", "required": false},
+        {"name": "resource name", "dir": "in", "type": "VISA Refnum", "required": true}
+      ],
+      "implementation": {"kind": "vilib_copy", "donor_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Instr\\_easyvisa.llb\\Easy VISA Read.vi", "pattern": "0x60", "con_id": 4812, "terminal_count": 7, "dir_overrides": {"resource name": "in"}},
+      "depends_on": ["ni-visa>=2024 (32-bit runtime)"],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/visa.read.json",
+      "examples": ["session=<ref>, count=1024"],
+      "risks": ["超时短于仪器响应时间会报 VISA timeout(-1073807339)"],
+      "verified": true,
+      "verified_at": "2026-12-24T22:09:30+08:00",
+      "evidence": [
+        "gen/tmp/intake/visa.read/INTAKE.md",
+        "gen/verify/golden/components/visa.read.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_visa_read_20261224.log"
+      ]
+    },
+    {
+      "id": "visa.close",
+      "name_zh": "VISA 关闭会话",
+      "category": "visa",
+      "vi_path": "components/vi/visa/visa_close.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "session", "dir": "in", "type": "VISA Refnum", "required": true},
+        {"name": "error in", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "error out", "dir": "out", "type": "Error Cluster"}
+      ],
+      "depends_on": ["ni-visa>=2024 (32-bit runtime)"],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/visa.close.json",
+      "examples": ["session=<ref>"],
+      "risks": ["重复 close 会报错，需配合 error in 串接短路"],
+      "verified": true,
+      "verified_at": "2026-12-24T09:12:10+08:00",
+      "evidence": [
+        "gen/tmp/intake/visa.close/INTAKE.md",
+        "gen/verify/golden/components/visa.close.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_visa_20261224.log"
+      ]
+    },
+    {
+      "id": "visa.query",
+      "name_zh": "VISA 查询（write + read）",
+      "category": "visa",
+      "vi_path": "components/vi/visa/visa_query.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "error out", "dir": "out", "type": "Error Cluster"},
+        {"name": "read return count", "dir": "out", "type": "U32"},
+        {"name": "write return count", "dir": "out", "type": "U32"},
+        {"name": "read buffer", "dir": "out", "type": "String"},
+        {"name": "bytes to read (1024)", "dir": "in", "type": "U32", "required": false},
+        {"name": "error in (no error)", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "timeout (10sec)", "dir": "in", "type": "U32", "required": false},
+        {"name": "write buffer (\"*IDN?\")", "dir": "in", "type": "String", "required": true},
+        {"name": "resource name", "dir": "in", "type": "VISA Refnum", "required": true}
+      ],
+      "implementation": {"kind": "vilib_copy", "donor_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Instr\\_easyvisa.llb\\Easy VISA Write & Read.vi", "pattern": "0xD0", "con_id": 4826, "terminal_count": 9, "dir_overrides": {"resource name": "in"}},
+      "depends_on": ["ni-visa>=2024 (32-bit runtime)"],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/visa.query.json",
+      "examples": ["command=*IDN?\\n"],
+      "risks": ["命令必须自带终止符；不适合长响应"],
+      "verified": true,
+      "verified_at": "2026-12-24T09:12:10+08:00",
+      "evidence": [
+        "gen/tmp/intake/visa.query/INTAKE.md",
+        "gen/verify/golden/components/visa.query.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_visa_20261224.log"
+      ]
+    },
+    {
+      "id": "file.write_csv",
+      "name_zh": "写 CSV（可配分隔符）",
+      "category": "file",
+      "vi_path": "components/vi/file/file_write_csv.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "file path (dialog if empty)", "dir": "in", "type": "Path", "required": true},
+        {"name": "format (%.3f)", "dir": "in", "type": "String", "required": false},
+        {"name": "new file path (Not A Path if cancelled)", "dir": "out", "type": "Path"},
+        {"name": "2D data", "dir": "in", "type": "Dbl Array", "required": false},
+        {"name": "1D data", "dir": "in", "type": "Dbl Array", "required": true},
+        {"name": "append to file? (new file:F)", "dir": "in", "type": "Bool", "required": false},
+        {"name": "error in (no error)", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "transpose? (no:F)", "dir": "in", "type": "Bool", "required": false},
+        {"name": "delimiter (\\t)", "dir": "in", "type": "String", "required": false},
+        {"name": "error out", "dir": "out", "type": "Error Cluster"}
+      ],
+      "implementation": {"kind": "vilib_copy", "donor_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Utility\\file.llb\\Write Delimited Spreadsheet (DBL).vi", "pattern": "0x108", "con_id": 4833, "terminal_count": 10},
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/file.write_csv.json",
+      "examples": ["path=gen/tmp/out.csv, data=[[1.0, 2.0], [3.0, 4.0]]"],
+      "risks": ["二维数组按行写，空行/换行符随 OS"],
+      "verified": true,
+      "verified_at": "2026-12-24T03:33:10+08:00",
+      "evidence": [
+        "gen/tmp/intake/file.write_csv/INTAKE.md",
+        "gen/verify/golden/components/file.write_csv.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_file_write_csv_20261224.log"
+      ]
+    },
+    {
+      "id": "file.read_csv",
+      "name_zh": "读 CSV（可配分隔符）",
+      "category": "file",
+      "vi_path": "components/vi/file/file_read_csv.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "file path (dialog if empty)", "dir": "in", "type": "Path", "required": true},
+        {"name": "format (%.3f)", "dir": "in", "type": "String", "required": false},
+        {"name": "new file path (Not A Path if cancelled)", "dir": "out", "type": "Path"},
+        {"name": "number of rows (all:-1)", "dir": "in", "type": "I32", "required": false},
+        {"name": "all rows", "dir": "out", "type": "Dbl Array"},
+        {"name": "start of read offset (chars.:0)", "dir": "in", "type": "I32", "required": false},
+        {"name": "first row", "dir": "out", "type": "Dbl Array"},
+        {"name": "max characters/row (no limit:0)", "dir": "in", "type": "I32", "required": false},
+        {"name": "mark after read (chars.)", "dir": "out", "type": "I32"},
+        {"name": "error in (no error)", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "transpose? (F)", "dir": "in", "type": "Bool", "required": false},
+        {"name": "delimiter (\\t)", "dir": "in", "type": "String", "required": false},
+        {"name": "EOF?", "dir": "out", "type": "Bool"},
+        {"name": "error out", "dir": "out", "type": "Error Cluster"}
+      ],
+      "implementation": {"kind": "vilib_copy", "donor_vi": "C:\\Program Files (x86)\\National Instruments\\LabVIEW 2025\\vi.lib\\Utility\\file.llb\\Read Delimited Spreadsheet (DBL).vi", "pattern": "0x108", "con_id": 4833, "terminal_count": 14},
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/file.read_csv.json",
+      "examples": ["path=gen/tmp/out.csv, delimiter=,"],
+      "risks": ["非数值单元格会解析成 0 而不报错"],
+      "verified": true,
+      "verified_at": "2026-12-24T22:09:30+08:00",
+      "evidence": [
+        "gen/tmp/intake/file.read_csv/INTAKE.md",
+        "gen/verify/golden/components/file.read_csv.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_file_read_csv_20261224.log"
+      ]
+    },
+    {
+      "id": "net.tcp_send_recv",
+      "name_zh": "TCP 发送并接收（不依赖 VISA）",
+      "category": "net",
+      "vi_path": "components/vi/net/net_tcp_send_recv.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "host", "dir": "in", "type": "String", "required": true},
+        {"name": "port", "dir": "in", "type": "U16", "required": true},
+        {"name": "payload", "dir": "in", "type": "String", "required": true},
+        {"name": "response", "dir": "out", "type": "String"},
+        {"name": "error in", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "error out", "dir": "out", "type": "Error Cluster"}
+      ],
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/net.tcp_send_recv.json",
+      "examples": ["host=127.0.0.1, port=5025, payload=*IDN?\\n"],
+      "risks": ["无重连/无内建超时；需外层 timed loop 兜底"],
+      "verified": true,
+      "verified_at": "2026-12-24T23:14:00+08:00",
+      "evidence": [
+        "gen/tmp/intake/net.tcp_send_recv/INTAKE.md",
+        "gen/verify/golden/components/net.tcp_send_recv.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_net_tcp_send_recv_20261224.log"
+      ]
+    },
+    {
+      "id": "visa.measure",
+      "name_zh": "VISA 连续测量并返回数组",
+      "category": "visa",
+      "vi_path": "components/vi/visa/visa_measure.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "session", "dir": "in", "type": "VISA Refnum", "required": true},
+        {"name": "count", "dir": "in", "type": "I32", "required": true},
+        {"name": "interval_ms", "dir": "in", "type": "I32", "required": false, "default": 0},
+        {"name": "samples", "dir": "out", "type": "Dbl Array"},
+        {"name": "error in", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "error out", "dir": "out", "type": "Error Cluster"}
+      ],
+      "depends_on": ["ni-visa>=2024 (32-bit runtime)"],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/visa.measure.json",
+      "examples": ["session=VISA::TCPIP::192.168.1.5::INSTR, count=10, interval_ms=100", "{\"count\": 10, \"interval_ms\": 0}"],
+      "risks": ["每次写后必须等响应完成（*OPC? 或固定延时），否则会错位读到上一条结果", "count 过大且 interval_ms=0 时数组分配与超时风险叠加", "VISA 错误必须经 error out 透传，不可吞错后返回空数组"],
+      "verified": true,
+      "verified_at": "2026-12-24T23:14:00+08:00",
+      "evidence": [
+        "gen/tmp/intake/visa.measure/INTAKE.md",
+        "gen/verify/golden/components/visa.measure.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_visa_measure_20261224.log"
+      ]
+    },
+    {
+      "id": "parse.float_list",
+      "name_zh": "解析 SCPI 数值列表",
+      "category": "net",
+      "vi_path": "components/vi/net/parse_float_list.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "text", "dir": "in", "type": "String", "required": true},
+        {"name": "delimiter", "dir": "in", "type": "String", "required": false, "default": ","},
+        {"name": "values", "dir": "out", "type": "Dbl Array"},
+        {"name": "error in", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "error out", "dir": "out", "type": "Error Cluster"}
+      ],
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/parse.float_list.json",
+      "examples": ["text=1.0,2.0,3.0, delimiter=,", "{\"text\": \"1.5,2.5,3.5\"}"],
+      "risks": ["SCPI 响应常带 \\r\\n 与单位后缀（V/A），未去空白会解析失败", "非数值 token 若被静默跳过会少一个采样点，必须经 error out 报错", "空文本应返回空数组并置告警，不能返回 0 元素数组冒充成功"],
+      "verified": true,
+      "verified_at": "2026-12-24T23:14:00+08:00",
+      "evidence": [
+        "gen/tmp/intake/parse.float_list/INTAKE.md",
+        "gen/verify/golden/components/parse.float_list.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_parse_float_list_20261224.log"
+      ]
+    },
+    {
+      "id": "stats.mean",
+      "name_zh": "数组均值",
+      "category": "util",
+      "vi_path": "components/vi/util/stats_mean.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "values", "dir": "in", "type": "Dbl Array", "required": true},
+        {"name": "mean", "dir": "out", "type": "DBL"},
+        {"name": "error in", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "error out", "dir": "out", "type": "Error Cluster"}
+      ],
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/stats.mean.json",
+      "examples": ["values=[1.0,2.0,3.0]", "{\"values\": [1.0, 2.0, 3.0]}"],
+      "risks": ["空数组求均值结果无定义（Mean (DBL) 返回 NaN），需前置判空", "vi.lib 原型 Mean (DBL).vi 的 error 端子是 I32 错误码不是 Error Cluster，包装层需转换", "vi.lib 路径随版本变化（25.1f0: vi.lib\\Analysis\\baseanly.llb\\Mean (DBL).vi）"],
+      "verified": true,
+      "verified_at": "2026-12-24T23:14:00+08:00",
+      "evidence": [
+        "gen/tmp/intake/stats.mean/INTAKE.md",
+        "gen/verify/golden/components/stats.mean.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_stats_mean_20261224.log"
+      ]
+    },
+    {
+      "id": "assert.compare",
+      "name_zh": "带容差的数值断言",
+      "category": "util",
+      "vi_path": "components/vi/util/assert_compare.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "actual", "dir": "in", "type": "DBL", "required": true},
+        {"name": "expected", "dir": "in", "type": "DBL", "required": true},
+        {"name": "tolerance", "dir": "in", "type": "DBL", "required": false, "default": 1e-6},
+        {"name": "pass", "dir": "out", "type": "Bool"},
+        {"name": "error in", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "error out", "dir": "out", "type": "Error Cluster"}
+      ],
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/assert.compare.json",
+      "examples": ["actual=2.0, expected=2.0, tolerance=1e-6", "{\"actual\": 2.5, \"expected\": 2.5000001}"],
+      "risks": ["容差比较必须用 |actual-expected| <= tolerance，直接 == 对 DBL 不可靠", "NaN/Inf 需单独判定（NaN 与任何值比较都为 false，易被当成断言失败）", "prim_lib 已验证原语只有 Equal?/Less? 等单项，容差比较的原语组合尚无生成样本"],
+      "verified": true,
+      "verified_at": "2026-12-24T23:14:00+08:00",
+      "evidence": [
+        "gen/tmp/intake/assert.compare/INTAKE.md",
+        "gen/verify/golden/components/assert.compare.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_assert_compare_20261224.log"
+      ]
+    },
+    {
+      "id": "string.compare",
+      "name_zh": "字符串等值比较",
+      "category": "util",
+      "vi_path": "components/vi/util/string_compare.vi",
+      "connector": "4x2x2x4",
+      "terminals": [
+        {"name": "text", "dir": "in", "type": "String", "required": true},
+        {"name": "expected", "dir": "in", "type": "String", "required": true},
+        {"name": "case_sensitive", "dir": "in", "type": "Bool", "required": false, "default": true},
+        {"name": "equal", "dir": "out", "type": "Bool"},
+        {"name": "error in", "dir": "in", "type": "Error Cluster", "required": false},
+        {"name": "error out", "dir": "out", "type": "Error Cluster"}
+      ],
+      "depends_on": [],
+      "lv_version": "25.1f0",
+      "golden": "gen/verify/golden/components/string.compare.json",
+      "examples": ["text=OK, expected=OK", "{\"text\": \"ok\", \"expected\": \"OK\", \"case_sensitive\": false}"],
+      "risks": ["不 Trim 首尾空白：Python stdout 常带换行，直接比较会误判", "中文/多字节按字节比较，两侧编码必须统一（UTF-8）", "String Equal? 无已验证原语与现成模板，HANDMADE 前需 GUI 采样一次"],
+      "verified": true,
+      "verified_at": "2026-12-24T23:14:00+08:00",
+      "evidence": [
+        "gen/tmp/intake/string.compare/INTAKE.md",
+        "gen/verify/golden/components/string.compare.json",
+        "gen/verify/l2_masscompile_20261224.log",
+        "gen/verify/l3_string_compare_20261224.log"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "LabVIEW 控制台",
+    "description": "在 DSH 会话里直接操作 LabVIEW：11 个 lv_*（生成/打开/运行/读写/vi_flow/AIXML/计划/回归）+ 7 个 lvc_* 真机核心（状态/打开/运行/读写/门禁/弹窗）+ 6 个内置 labview-* 技能 + 自带离线 kit。",
+    "detail": "docs/DETAIL.md"
+  }
+}

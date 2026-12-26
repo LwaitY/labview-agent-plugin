@@ -1,0 +1,46 @@
+{
+  "schema": "component-golden/1",
+  "component": "visa.open",
+  "vi": "D:/labviewAI/components/vi/visa/visa_open.vi",
+  "fingerprint": {
+    "connector": {
+      "pattern": "0x28",
+      "con_id": 4805,
+      "terminal_count": 4,
+      "slot_count": 4
+    },
+    "terminals": [
+      {
+        "name": "error out",
+        "dir": "output",
+        "kind": "ErrorCluster",
+        "conNum": 0
+      },
+      {
+        "name": "VISA refnum",
+        "dir": "output",
+        "kind": "Refnum",
+        "conNum": 1
+      },
+      {
+        "name": "error in (no error)",
+        "dir": "input",
+        "kind": "ErrorCluster",
+        "conNum": 2
+      },
+      {
+        "name": "resource name",
+        "dir": "input",
+        "kind": "Refnum",
+        "conNum": 3
+      }
+    ],
+    "controls": [
+      "error in (no error)",
+      "resource name"
+    ],
+    "call_sites": [],
+    "sha256": "c69ef7b85cfdce2ab2bb3d5bf5e5da055a0b470748c7b3c90c568b153c50574e"
+  },
+  "note": "L1 语义指纹（连接器+端子表+控件名+子VI调用名）；由 tools/component_intake.py --apply 生成"
+}

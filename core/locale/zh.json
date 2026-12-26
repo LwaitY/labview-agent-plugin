@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "LabVIEW 真机核心",
+    "description": "可迁移的 LabVIEW 真机驱动：查状态、打开、运行、读写前面板、加载门禁、看弹窗。驱动（32 位 cscript 桥）打包在插件内，不依赖任何外部仓库；只挂已有 LabVIEW 实例，不自己启动、不关你的 VI。",
+    "detail": "docs/DETAIL.md"
+  }
+}

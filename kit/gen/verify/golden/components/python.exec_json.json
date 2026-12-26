@@ -1,0 +1,94 @@
+{
+  "schema": "component-golden/1",
+  "component": "python.exec_json",
+  "vi": "D:/labviewAI/components/vi/python/python_exec_json.vi",
+  "fingerprint": {
+    "connector": {
+      "pattern": "0x78",
+      "con_id": 4815,
+      "terminal_count": 11,
+      "slot_count": 12
+    },
+    "terminals": [
+      {
+        "name": "error out",
+        "dir": "output",
+        "kind": "ErrorCluster",
+        "conNum": 0
+      },
+      {
+        "name": "return code",
+        "dir": "output",
+        "kind": "NumInt32",
+        "conNum": 1
+      },
+      {
+        "name": "standard error",
+        "dir": "output",
+        "kind": "String",
+        "conNum": 2
+      },
+      {
+        "name": "standard output",
+        "dir": "output",
+        "kind": "String",
+        "conNum": 3
+      },
+      {
+        "name": "expected output size (4096)",
+        "dir": "input",
+        "kind": "NumUInt32",
+        "conNum": 5
+      },
+      {
+        "name": "run minimized? (F)",
+        "dir": "input",
+        "kind": "Boolean",
+        "conNum": 6
+      },
+      {
+        "name": "wait until completion? (T)",
+        "dir": "input",
+        "kind": "Boolean",
+        "conNum": 7
+      },
+      {
+        "name": "error in (no error)",
+        "dir": "input",
+        "kind": "ErrorCluster",
+        "conNum": 8
+      },
+      {
+        "name": "working directory",
+        "dir": "input",
+        "kind": "Path",
+        "conNum": 9
+      },
+      {
+        "name": "standard input",
+        "dir": "input",
+        "kind": "String",
+        "conNum": 10
+      },
+      {
+        "name": "command line",
+        "dir": "input",
+        "kind": "String",
+        "conNum": 11
+      }
+    ],
+    "controls": [
+      "command line",
+      "error in (no error)",
+      "error string (in control for localization)",
+      "expected output size  (4096)",
+      "run minimized? (F)",
+      "standard input",
+      "wait until completion? (T)",
+      "working directory"
+    ],
+    "call_sites": [],
+    "sha256": "e8fb0c354338b2927c9b68bf6de27eb39f312ffedf784639187e10f9610fcf7d"
+  },
+  "note": "L1 语义指纹（连接器+端子表+控件名+子VI调用名）；由 tools/component_intake.py --apply 生成"
+}
